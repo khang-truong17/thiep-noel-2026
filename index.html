@@ -19,7 +19,7 @@
 <div class="bg" aria-hidden="true">
   <picture>
     <source media="(max-aspect-ratio: 4/5)" srcset="img/bg-mobile.webp">
-    <img src="img/bg-desktop.webp" alt="" onerror="this.remove()">
+    <img decoding="async" src="img/bg-desktop.webp" alt="" onerror="this.remove()">
   </picture>
 </div>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -68,7 +68,7 @@
           <circle cx="120" cy="55" r="1.1" fill="currentColor" opacity=".7"/>
         </svg>
       </span>
-      <span class="seal" aria-hidden="true"><span class="fallback"></span><img class="holly" src="img/holly.webp" alt="" onerror="this.remove()"><img src="img/wax-seal.webp" alt="" onerror="this.remove()"></span>
+      <span class="seal" aria-hidden="true"><span class="fallback"></span><img decoding="async" class="holly" src="img/holly.webp" alt="" onerror="this.remove()"><img decoding="async" src="img/wax-seal.webp" alt="" onerror="this.remove()"></span>
       <span class="env-decor" aria-hidden="true">
         <!-- Góc chỉ vàng cổ điển -->
         <svg class="filigree f-tl" viewBox="0 0 48 48" fill="none"><path d="M4 34V12C4 7.6 7.6 4 12 4h22" stroke="url(#goldG)" stroke-width="1.6" stroke-linecap="round"/><path d="M9 24V13c0-2.2 1.8-4 4-4h11" stroke="url(#goldG)" stroke-width="1" stroke-linecap="round" opacity=".75"/><circle cx="12" cy="12" r="2.2" fill="#f6e1a8"/><path d="M12 4c2 3 2 5 0 8M4 12c3 2 5 2 8 0" stroke="#f6e1a8" stroke-width="1.1" stroke-linecap="round"/><defs><linearGradient id="goldG" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#f8e6b0"/><stop offset=".5" stop-color="#d4a243"/><stop offset="1" stop-color="#9e7122"/></linearGradient></defs></svg>
@@ -78,16 +78,16 @@
 
         <!-- Cụm chân trái: lá nhựa ruồi, chuông vàng & tất Giáng sinh nằm nghỉ bên dưới góc trái -->
         <span class="dec dec-bl-group">
-          <img class="dec-holly-bl" src="img/holly.webp" alt="" onerror="this.remove()">
-          <img class="dec-bells-bl settle" src="img/orn-bells.webp" alt="" onerror="this.remove()">
-          <img class="dec-stocking-bl" src="img/orn-stocking.webp" alt="" onerror="this.remove()">
+          <img decoding="async" class="dec-holly-bl" src="img/holly.webp" alt="" onerror="this.remove()">
+          <img decoding="async" class="dec-bells-bl settle" src="img/orn-bells.webp" alt="" onerror="this.remove()">
+          <img decoding="async" class="dec-stocking-bl" src="img/orn-stocking.webp" alt="" onerror="this.remove()">
         </span>
 
         <!-- Cụm chân phải: vòng nguyệt quế, quả châu nghiêng & ngôi sao lấp lánh bên dưới góc phải -->
         <span class="dec dec-br-group">
-          <img class="dec-wreath-br" src="img/orn-wreath.webp" alt="" onerror="this.remove()">
-          <img class="dec-bauble-br" src="img/orn-bauble.webp" alt="" onerror="this.remove()">
-          <img class="dec-star-br twinkle" src="img/orn-star.webp" alt="" onerror="this.remove()">
+          <img decoding="async" class="dec-wreath-br" src="img/orn-wreath.webp" alt="" onerror="this.remove()">
+          <img decoding="async" class="dec-bauble-br" src="img/orn-bauble.webp" alt="" onerror="this.remove()">
+          <img decoding="async" class="dec-star-br twinkle" src="img/orn-star.webp" alt="" onerror="this.remove()">
         </span>
       </span>
     </button>
@@ -98,14 +98,14 @@
 <main id="page" inert>
   <!-- 1. Đầu trang -->
   <header class="hero" id="hero">
-    <img class="orn o1" src="img/orn-bells.webp" alt="" data-speed="-160" onerror="this.remove()">
-    <img class="orn o2" src="img/orn-wreath.webp" alt="" data-speed="-260" onerror="this.remove()">
-    <img class="orn o3" src="img/orn-star.webp" alt="" data-speed="-90" onerror="this.remove()">
-    <img class="orn o4" src="img/orn-bauble.webp" alt="" data-speed="-320" onerror="this.remove()">
-    <img class="orn o5" src="img/orn-stocking.webp" alt="" data-speed="-200" onerror="this.remove()">
+    <img decoding="async" class="orn o1" src="img/orn-bells.webp" alt="" data-speed="-160" onerror="this.remove()">
+    <img decoding="async" class="orn o2" src="img/orn-wreath.webp" alt="" data-speed="-260" onerror="this.remove()">
+    <img decoding="async" class="orn o3" src="img/orn-star.webp" alt="" data-speed="-90" onerror="this.remove()">
+    <img decoding="async" class="orn o4" src="img/orn-bauble.webp" alt="" data-speed="-320" onerror="this.remove()">
+    <img decoding="async" class="orn o5" src="img/orn-stocking.webp" alt="" data-speed="-200" onerror="this.remove()">
     <div class="herotext">
       <p class="eyebrow">Gửi <b data-to></b> thân mến</p>
-      <h1 id="title" tabindex="-1">Giáng sinh an lành</h1>
+      <h1 id="title" tabindex="-1">Giáng sinh <em>an lành</em></h1>
       <p class="sub">Một lá thư nhỏ, một bài hát, một quả cầu tuyết và ba hộp quà đang chờ bạn ở bên dưới.</p>
       <a class="scrollcue" href="#letter" aria-label="Cuộn xuống đọc thư">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path id="morph" d="M12 1l2 6 6-3-3 6 6 2-6 2 3 6-6-3-2 6-2-6-6 3 3-6-6-2 6-2-3-6 6 3z"/></svg>
@@ -124,8 +124,8 @@
   <section class="band letterband" id="letter" aria-labelledby="lt">
     <div class="stampwrap">
       <article class="letter">
-        <img class="garland" src="img/garland.webp" alt="" onerror="this.remove()">
-        <img class="scene" src="img/letter-scene.webp" alt="Bàn tiệc Giáng sinh ấm áp bên cửa sổ tuyết, nến đỏ và cây thông" onerror="this.style.visibility='hidden'">
+        <img decoding="async" loading="lazy" class="garland" src="img/garland.webp" alt="" onerror="this.remove()">
+        <img decoding="async" loading="lazy" class="scene" src="img/letter-scene.webp" alt="Bàn tiệc Giáng sinh ấm áp bên cửa sổ tuyết, nến đỏ và cây thông" onerror="this.style.visibility='hidden'">
         <div class="body">
           <h2 id="lt" class="rv">Lá thư gửi bạn</h2>
           <p class="date rv">Đêm 24 tháng 12 năm 2026</p>
@@ -143,8 +143,8 @@
     <div class="music rv" id="music">
       <p class="mtitle">Bài hát dành tặng bạn</p>
       <div class="deck">
-        <div class="vinyl" aria-hidden="true"><span class="grooves"></span><img class="label" id="label" alt=""><span class="hole"></span><span class="shine"></span></div>
-        <div class="sleeve"><img id="cover" alt=""></div>
+        <div class="vinyl" aria-hidden="true"><span class="grooves"></span><img decoding="async" loading="lazy" class="label" id="label" alt=""><span class="hole"></span><span class="shine"></span></div>
+        <div class="sleeve"><img decoding="async" loading="lazy" id="cover" alt=""></div>
         <svg class="arm" viewBox="0 0 60 200" aria-hidden="true">
           <defs>
             <linearGradient id="brassTube" x1="0" y1="0" x2="1" y2="0">
@@ -279,14 +279,14 @@
       <p class="tstatus" id="tstatus" aria-live="polite"></p>
       <p class="fstatus" id="fstatus">Cuộn xuống để ông nổ máy, bốc đầu rời Bắc Cực.</p>
       <div class="flightmap">
-        <figure class="postcard" id="postcard" aria-hidden="true"><img id="pcImg" alt=""><figcaption id="pcCap"></figcaption></figure>
+        <figure class="postcard" id="postcard" aria-hidden="true"><img decoding="async" loading="lazy" id="pcImg" alt=""><figcaption id="pcCap"></figcaption></figure>
         <svg id="fmap" viewBox="0 0 1000 560" aria-hidden="true">
           <image id="fmapImg" x="0" y="0" width="1000" height="560" preserveAspectRatio="none" href="img/map-wide.webp"/>
           <path id="froute-bg" class="route-bg" d=""/>
           <path id="froute" class="route" d=""/>
           <g id="fstops"></g>
         </svg>
-        <div class="sleigh moto" id="sleigh" aria-hidden="true"><div class="wl"><img class="l wb" src="img/moto-wheel-back.webp" alt=""><img class="l wf" src="img/moto-wheel-front.webp" alt=""><img class="l" src="img/moto-rest.webp" alt=""></div></div>
+        <div class="sleigh moto" id="sleigh" aria-hidden="true"><div class="wl"><img decoding="async" loading="lazy" class="l wb" src="img/moto-wheel-back.webp" alt=""><img decoding="async" loading="lazy" class="l wf" src="img/moto-wheel-front.webp" alt=""><img decoding="async" loading="lazy" class="l" src="img/moto-rest.webp" alt=""></div></div>
       </div>
     </div>
   </section>
@@ -319,7 +319,7 @@
     </div>
     <button class="globe" id="globeBtn" type="button" aria-label="Lắc quả cầu tuyết để xem hình Giáng sinh tiếp theo">
       <span class="glow" aria-hidden="true"></span>
-      <img src="img/snow-globe.webp" alt="" onerror="this.parentElement.classList.add('noimg');this.remove()">
+      <img decoding="async" loading="lazy" src="img/snow-globe.webp" alt="" onerror="this.parentElement.classList.add('noimg');this.remove()">
       <canvas id="globeSnow" aria-hidden="true"></canvas>
     </button>
   </section>
@@ -348,11 +348,11 @@
     <p class="rv lead"><span class="only-mouse">Rê chuột</span><span class="only-touch">Dùng ngón tay</span> lau lớp sương trên ô cửa. Có ai đó đã viết gì lên kính…</p>
     <div class="window" id="window">
       <div class="glass">
-        <img class="view" src="img/letter-scene.webp" alt="">
+        <img decoding="async" loading="lazy" class="view" src="img/letter-scene.webp" alt="">
         <p class="note" id="luck"><span>Bình an</span><span>May mắn</span><span>An khang</span><span>Hạnh phúc</span></p>
         <canvas id="fog" aria-hidden="true"></canvas>
       </div>
-      <img class="frame" src="img/window-frame.webp" alt="" width="1261" height="1065">
+      <img decoding="async" loading="lazy" class="frame" src="img/window-frame.webp" alt="" width="1261" height="1065">
     </div>
     <div class="row center"><button class="btn ghost" id="wipe" type="button">Lau sạch cả ô kính</button></div>
     <svg class="seam seam-bot seam-fairylights" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
@@ -404,18 +404,18 @@
       <h2 id="tr" class="rv">Cùng trang trí cây thông</h2>
       <p class="rv">Kéo từng món treo lên cây, hoặc bấm vào món đó. Gắn ngôi sao lên ngọn để bật đèn.</p>
       <div class="tray" id="tray">
-        <button class="deco" type="button" data-slot="0" aria-label="Treo quả châu đỏ"><img src="img/orn-bauble.webp" alt=""></button>
-        <button class="deco" type="button" data-slot="1" aria-label="Treo chùm chuông"><img src="img/orn-bells.webp" alt=""></button>
-        <button class="deco" type="button" data-slot="2" aria-label="Treo người tuyết"><img src="img/item-snowman.webp" alt=""></button>
-        <button class="deco" type="button" data-slot="3" aria-label="Treo chiếc tất"><img src="img/orn-stocking.webp" alt=""></button>
-        <button class="deco star" type="button" data-slot="top" aria-label="Gắn ngôi sao lên ngọn cây"><img src="img/orn-star.webp" alt=""></button>
+        <button class="deco" type="button" data-slot="0" aria-label="Treo quả châu đỏ"><img decoding="async" loading="lazy" src="img/orn-bauble.webp" alt=""></button>
+        <button class="deco" type="button" data-slot="1" aria-label="Treo chùm chuông"><img decoding="async" loading="lazy" src="img/orn-bells.webp" alt=""></button>
+        <button class="deco" type="button" data-slot="2" aria-label="Treo người tuyết"><img decoding="async" loading="lazy" src="img/item-snowman.webp" alt=""></button>
+        <button class="deco" type="button" data-slot="3" aria-label="Treo chiếc tất"><img decoding="async" loading="lazy" src="img/orn-stocking.webp" alt=""></button>
+        <button class="deco star" type="button" data-slot="top" aria-label="Gắn ngôi sao lên ngọn cây"><img decoding="async" loading="lazy" src="img/orn-star.webp" alt=""></button>
       </div>
       <p class="treemsg" id="treemsg" aria-live="polite"></p>
       <button class="btn ghost" id="untree" type="button" hidden>Tháo đồ, trang trí lại</button>
     </div>
     <div class="treebox" id="treebox">
       <div class="lights" id="lights" aria-hidden="true"></div>
-      <img class="treeimg" src="img/tree.webp" alt="Cây thông Noel" width="1200" height="1600">
+      <img decoding="async" loading="lazy" class="treeimg" src="img/tree.webp" alt="Cây thông Noel" width="1200" height="1600">
     </div>
     <svg class="seam seam-bot seam-snowhills" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
       <defs>
@@ -464,12 +464,12 @@
     <h2 id="gf" class="rv">Ba hộp quà, một món là <em>của bạn</em></h2>
     <p class="rv"><span class="only-mouse">Rê chuột để lắc thử, bấm để mở.</span><span class="only-touch">Chạm vào một hộp để mở.</span> Mỗi lần mở là một món quà và một lời chúc khác nhau.</p>
     <div class="boxes" id="boxes">
-      <button class="box" type="button" data-c="green" aria-label="Mở hộp quà xanh"><img class="bodyimg" src="img/gift-green.webp" alt=""><img class="lid" src="img/gift-green.webp" alt=""></button>
-      <button class="box" type="button" data-c="red" aria-label="Mở hộp quà đỏ"><img class="bodyimg" src="img/gift-red.webp" alt=""><img class="lid" src="img/gift-red.webp" alt=""></button>
-      <button class="box" type="button" data-c="cream" aria-label="Mở hộp quà kem"><img class="bodyimg" src="img/gift-cream.webp" alt=""><img class="lid" src="img/gift-cream.webp" alt=""></button>
+      <button class="box" type="button" data-c="green" aria-label="Mở hộp quà xanh"><img decoding="async" loading="lazy" class="bodyimg" src="img/gift-green.webp" alt=""><img decoding="async" loading="lazy" class="lid" src="img/gift-green.webp" alt=""></button>
+      <button class="box" type="button" data-c="red" aria-label="Mở hộp quà đỏ"><img decoding="async" loading="lazy" class="bodyimg" src="img/gift-red.webp" alt=""><img decoding="async" loading="lazy" class="lid" src="img/gift-red.webp" alt=""></button>
+      <button class="box" type="button" data-c="cream" aria-label="Mở hộp quà kem"><img decoding="async" loading="lazy" class="bodyimg" src="img/gift-cream.webp" alt=""><img decoding="async" loading="lazy" class="lid" src="img/gift-cream.webp" alt=""></button>
     </div>
     <div class="tag" id="tag" hidden aria-live="polite">
-      <img id="tagImg" alt="">
+      <img decoding="async" loading="lazy" id="tagImg" alt="">
       <div>
         <p class="small">Bạn vừa mở được</p>
         <h3 id="tagName"></h3>
@@ -497,19 +497,19 @@
       <fieldset class="sticker-pick">
         <legend>Chọn sticker đính kèm (không bắt buộc)</legend>
         <div class="stk-grid" id="stkGrid">
-          <button type="button" class="stk" data-stk="item-snowman" aria-pressed="false" aria-label="Người tuyết"><img src="img/item-snowman.webp" alt="" loading="lazy"></button>
-          <button type="button" class="stk" data-stk="item-cocoa" aria-pressed="false" aria-label="Cacao nóng"><img src="img/item-cocoa.webp" alt="" loading="lazy"></button>
-          <button type="button" class="stk" data-stk="item-candle" aria-pressed="false" aria-label="Nến ấm"><img src="img/item-candle.webp" alt="" loading="lazy"></button>
-          <button type="button" class="stk" data-stk="item-star" aria-pressed="false" aria-label="Ngôi sao"><img src="img/item-star.webp" alt="" loading="lazy"></button>
-          <button type="button" class="stk" data-stk="orn-bells" aria-pressed="false" aria-label="Chuông vàng"><img src="img/orn-bells.webp" alt="" loading="lazy"></button>
-          <button type="button" class="stk" data-stk="orn-wreath" aria-pressed="false" aria-label="Vòng nguyệt quế"><img src="img/orn-wreath.webp" alt="" loading="lazy"></button>
-          <button type="button" class="stk" data-stk="orn-bauble" aria-pressed="false" aria-label="Quả châu"><img src="img/orn-bauble.webp" alt="" loading="lazy"></button>
-          <button type="button" class="stk" data-stk="orn-stocking" aria-pressed="false" aria-label="Tất Noel"><img src="img/orn-stocking.webp" alt="" loading="lazy"></button>
-          <button type="button" class="stk" data-stk="holly" aria-pressed="false" aria-label="Lá nhựa ruồi"><img src="img/holly.webp" alt="" loading="lazy"></button>
-          <button type="button" class="stk" data-stk="wax-seal" aria-pressed="false" aria-label="Dấu sáp"><img src="img/wax-seal.webp" alt="" loading="lazy"></button>
+          <button type="button" class="stk" data-stk="item-snowman" aria-pressed="false" aria-label="Người tuyết"><img decoding="async" src="img/item-snowman.webp" alt="" loading="lazy"></button>
+          <button type="button" class="stk" data-stk="item-cocoa" aria-pressed="false" aria-label="Cacao nóng"><img decoding="async" src="img/item-cocoa.webp" alt="" loading="lazy"></button>
+          <button type="button" class="stk" data-stk="item-candle" aria-pressed="false" aria-label="Nến ấm"><img decoding="async" src="img/item-candle.webp" alt="" loading="lazy"></button>
+          <button type="button" class="stk" data-stk="item-star" aria-pressed="false" aria-label="Ngôi sao"><img decoding="async" src="img/item-star.webp" alt="" loading="lazy"></button>
+          <button type="button" class="stk" data-stk="orn-bells" aria-pressed="false" aria-label="Chuông vàng"><img decoding="async" src="img/orn-bells.webp" alt="" loading="lazy"></button>
+          <button type="button" class="stk" data-stk="orn-wreath" aria-pressed="false" aria-label="Vòng nguyệt quế"><img decoding="async" src="img/orn-wreath.webp" alt="" loading="lazy"></button>
+          <button type="button" class="stk" data-stk="orn-bauble" aria-pressed="false" aria-label="Quả châu"><img decoding="async" src="img/orn-bauble.webp" alt="" loading="lazy"></button>
+          <button type="button" class="stk" data-stk="orn-stocking" aria-pressed="false" aria-label="Tất Noel"><img decoding="async" src="img/orn-stocking.webp" alt="" loading="lazy"></button>
+          <button type="button" class="stk" data-stk="holly" aria-pressed="false" aria-label="Lá nhựa ruồi"><img decoding="async" src="img/holly.webp" alt="" loading="lazy"></button>
+          <button type="button" class="stk" data-stk="wax-seal" aria-pressed="false" aria-label="Dấu sáp"><img decoding="async" src="img/wax-seal.webp" alt="" loading="lazy"></button>
         </div>
       </fieldset>
-      <label class="file"><input type="file" name="photo" accept="image/*"><span id="wfFile">+ Gửi kèm một tấm ảnh (không bắt buộc)</span><img id="wfPrev" alt="Ảnh bạn chọn" hidden></label>
+      <label class="file"><input type="file" name="photo" accept="image/*"><span id="wfFile">+ Gửi kèm một tấm ảnh (không bắt buộc)</span><img decoding="async" loading="lazy" id="wfPrev" alt="Ảnh bạn chọn" hidden></label>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn gold" type="submit" id="wfBtn">Gửi lời chúc</button>
       <p class="wfmsg" id="wfMsg" aria-live="polite"></p>
@@ -527,17 +527,17 @@
 <div class="ride" id="ride" hidden>
   <p class="bubble" id="rideSay" role="status" aria-live="polite"></p>
   <div class="mover" aria-hidden="true"><div class="flip"><div class="tilt">
-    <img class="l wb" src="img/moto-wheel-back.webp" alt="">
-    <img class="l wf" src="img/moto-wheel-front.webp" alt="">
-    <img class="l" src="img/moto-body.webp" alt="">
-    <img class="l sack" src="img/moto-sack.webp" alt="">
+    <img decoding="async" class="l wb" src="img/moto-wheel-back.webp" alt="">
+    <img decoding="async" class="l wf" src="img/moto-wheel-front.webp" alt="">
+    <img decoding="async" class="l" src="img/moto-body.webp" alt="">
+    <img decoding="async" class="l sack" src="img/moto-sack.webp" alt="">
     <div class="l rider">
-      <img class="l" src="img/santa-body.webp" alt="">
-      <img class="l head" src="img/santa-head.webp" alt="">
-      <img class="l head wink" src="img/santa-head-wink.webp" alt="">
-      <img class="l pom" src="img/santa-hat-pom.webp" alt="">
+      <img decoding="async" class="l" src="img/santa-body.webp" alt="">
+      <img decoding="async" class="l head" src="img/santa-head.webp" alt="">
+      <img decoding="async" class="l head wink" src="img/santa-head-wink.webp" alt="">
+      <img decoding="async" class="l pom" src="img/santa-hat-pom.webp" alt="">
     </div>
-    <img class="l spark" src="img/fx-spark.webp" alt="">
+    <img decoding="async" class="l spark" src="img/fx-spark.webp" alt="">
   </div></div></div>
 </div>
 <button class="btn ghost rideskip" id="rideSkip" type="button" hidden>Bỏ qua</button>
