@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thư Giáng sinh 2026</title>
+<meta name="description" content="Một lá thư Giáng sinh đang chờ bạn mở: lời chúc, bài hát, quả cầu tuyết và ba hộp quà bất ngờ.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bạn có một lá thư Giáng sinh">
+<meta property="og:description" content="Chạm vào phong bì để mở thư, nghe nhạc Noel, lắc quả cầu tuyết và mở quà.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="theme-color" content="#0b2a21">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+<div class="bg" aria-hidden="true">
+  <picture>
+    <source media="(max-aspect-ratio: 4/5)" srcset="img/bg-mobile.webp">
+    <img src="img/bg-desktop.webp" alt="" onerror="this.remove()">
+  </picture>
+</div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- 0. Phong bì -->
+<div class="intro" id="intro">
+  <div class="introbox">
+    <p class="kicker">Một lá thư từ Bắc Cực vừa đến</p>
+    <button class="env" id="env" type="button" aria-label="Mở lá thư Giáng sinh">
+      <span class="back"></span>
+      <span class="peek" id="peek"></span>
+      <span class="front">
+        <svg class="stampmark" viewBox="0 0 140 110" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-linecap="round">
+            <path d="M5 39Q17 34 29 39T52 39" stroke-width="1.15" stroke-dasharray="15 2.5 11 2 14 3" opacity=".68"/>
+            <path d="M3 49Q15 44 27 49T50 49" stroke-width="1.15" stroke-dasharray="18 2 10 2.5 12 2" opacity=".76"/>
+            <path d="M3 59Q15 54 27 59T50 59" stroke-width="1.15" stroke-dasharray="13 2.5 16 2 11 2.5" opacity=".74"/>
+            <path d="M5 69Q17 64 29 69T52 69" stroke-width="1.15" stroke-dasharray="16 3 9 2 15 2.5" opacity=".65"/>
+            <circle cx="90" cy="55" r="41" stroke-width="1.5" stroke-dasharray="22 3 9 2 34 2.5 14 2 28 3.5" opacity=".88"/>
+            <circle cx="90" cy="55" r="36.5" stroke-width=".85" stroke-dasharray="14 2.5 26 2 10 3 18 2" opacity=".62"/>
+            <circle cx="90" cy="55" r="24" stroke-width=".9" stroke-dasharray="11 2 19 1.5 8 2.5" opacity=".68"/>
+          </g>
+          <path d="M90 19.5l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2Z" fill="currentColor" opacity=".88"/>
+          <text x="90" y="52" text-anchor="middle" fill="currentColor" font-family="'Cormorant Garamond',Georgia,serif" font-size="10.2" font-weight="600" letter-spacing="1.2">BẮC CỰC</text>
+          <text x="90" y="64" text-anchor="middle" fill="currentColor" font-family="'Cormorant Garamond',Georgia,serif" font-size="7.4" font-weight="600" letter-spacing=".9" opacity=".92">24 · 12 · 2026</text>
+          <circle cx="60" cy="55" r="1.1" fill="currentColor" opacity=".7"/>
+          <circle cx="120" cy="55" r="1.1" fill="currentColor" opacity=".7"/>
+        </svg>
+      </span>
+      <span class="addr"><small>Gửi</small><b data-to></b></span>
+      <span class="flap">
+        <svg class="stampmark" viewBox="0 0 140 110" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-linecap="round">
+            <path d="M5 39Q17 34 29 39T52 39" stroke-width="1.15" stroke-dasharray="15 2.5 11 2 14 3" opacity=".68"/>
+            <path d="M3 49Q15 44 27 49T50 49" stroke-width="1.15" stroke-dasharray="18 2 10 2.5 12 2" opacity=".76"/>
+            <path d="M3 59Q15 54 27 59T50 59" stroke-width="1.15" stroke-dasharray="13 2.5 16 2 11 2.5" opacity=".74"/>
+            <path d="M5 69Q17 64 29 69T52 69" stroke-width="1.15" stroke-dasharray="16 3 9 2 15 2.5" opacity=".65"/>
+            <circle cx="90" cy="55" r="41" stroke-width="1.5" stroke-dasharray="22 3 9 2 34 2.5 14 2 28 3.5" opacity=".88"/>
+            <circle cx="90" cy="55" r="36.5" stroke-width=".85" stroke-dasharray="14 2.5 26 2 10 3 18 2" opacity=".62"/>
+            <circle cx="90" cy="55" r="24" stroke-width=".9" stroke-dasharray="11 2 19 1.5 8 2.5" opacity=".68"/>
+          </g>
+          <path d="M90 19.5l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2Z" fill="currentColor" opacity=".88"/>
+          <text x="90" y="52" text-anchor="middle" fill="currentColor" font-family="'Cormorant Garamond',Georgia,serif" font-size="10.2" font-weight="600" letter-spacing="1.2">BẮC CỰC</text>
+          <text x="90" y="64" text-anchor="middle" fill="currentColor" font-family="'Cormorant Garamond',Georgia,serif" font-size="7.4" font-weight="600" letter-spacing=".9" opacity=".92">24 · 12 · 2026</text>
+          <circle cx="60" cy="55" r="1.1" fill="currentColor" opacity=".7"/>
+          <circle cx="120" cy="55" r="1.1" fill="currentColor" opacity=".7"/>
+        </svg>
+      </span>
+      <span class="seal" aria-hidden="true"><span class="fallback"></span><img class="holly" src="img/holly.webp" alt="" onerror="this.remove()"><img src="img/wax-seal.webp" alt="" onerror="this.remove()"></span>
+      <span class="env-decor" aria-hidden="true">
+        <!-- Góc chỉ vàng cổ điển -->
+        <svg class="filigree f-tl" viewBox="0 0 48 48" fill="none"><path d="M4 34V12C4 7.6 7.6 4 12 4h22" stroke="url(#goldG)" stroke-width="1.6" stroke-linecap="round"/><path d="M9 24V13c0-2.2 1.8-4 4-4h11" stroke="url(#goldG)" stroke-width="1" stroke-linecap="round" opacity=".75"/><circle cx="12" cy="12" r="2.2" fill="#f6e1a8"/><path d="M12 4c2 3 2 5 0 8M4 12c3 2 5 2 8 0" stroke="#f6e1a8" stroke-width="1.1" stroke-linecap="round"/><defs><linearGradient id="goldG" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#f8e6b0"/><stop offset=".5" stop-color="#d4a243"/><stop offset="1" stop-color="#9e7122"/></linearGradient></defs></svg>
+        <svg class="filigree f-tr" viewBox="0 0 48 48" fill="none"><path d="M4 34V12C4 7.6 7.6 4 12 4h22" stroke="url(#goldG)" stroke-width="1.6" stroke-linecap="round"/><path d="M9 24V13c0-2.2 1.8-4 4-4h11" stroke="url(#goldG)" stroke-width="1" stroke-linecap="round" opacity=".75"/><circle cx="12" cy="12" r="2.2" fill="#f6e1a8"/><path d="M12 4c2 3 2 5 0 8M4 12c3 2 5 2 8 0" stroke="#f6e1a8" stroke-width="1.1" stroke-linecap="round"/></svg>
+        <svg class="filigree f-bl" viewBox="0 0 48 48" fill="none"><path d="M4 34V12C4 7.6 7.6 4 12 4h22" stroke="url(#goldG)" stroke-width="1.6" stroke-linecap="round"/><path d="M9 24V13c0-2.2 1.8-4 4-4h11" stroke="url(#goldG)" stroke-width="1" stroke-linecap="round" opacity=".75"/><circle cx="12" cy="12" r="2.2" fill="#f6e1a8"/><path d="M12 4c2 3 2 5 0 8M4 12c3 2 5 2 8 0" stroke="#f6e1a8" stroke-width="1.1" stroke-linecap="round"/></svg>
+        <svg class="filigree f-br" viewBox="0 0 48 48" fill="none"><path d="M4 34V12C4 7.6 7.6 4 12 4h22" stroke="url(#goldG)" stroke-width="1.6" stroke-linecap="round"/><path d="M9 24V13c0-2.2 1.8-4 4-4h11" stroke="url(#goldG)" stroke-width="1" stroke-linecap="round" opacity=".75"/><circle cx="12" cy="12" r="2.2" fill="#f6e1a8"/><path d="M12 4c2 3 2 5 0 8M4 12c3 2 5 2 8 0" stroke="#f6e1a8" stroke-width="1.1" stroke-linecap="round"/></svg>
+
+        <!-- Cụm chân trái: lá nhựa ruồi, chuông vàng & tất Giáng sinh nằm nghỉ bên dưới góc trái -->
+        <span class="dec dec-bl-group">
+          <img class="dec-holly-bl" src="img/holly.webp" alt="" onerror="this.remove()">
+          <img class="dec-bells-bl settle" src="img/orn-bells.webp" alt="" onerror="this.remove()">
+          <img class="dec-stocking-bl" src="img/orn-stocking.webp" alt="" onerror="this.remove()">
+        </span>
+
+        <!-- Cụm chân phải: vòng nguyệt quế, quả châu nghiêng & ngôi sao lấp lánh bên dưới góc phải -->
+        <span class="dec dec-br-group">
+          <img class="dec-wreath-br" src="img/orn-wreath.webp" alt="" onerror="this.remove()">
+          <img class="dec-bauble-br" src="img/orn-bauble.webp" alt="" onerror="this.remove()">
+          <img class="dec-star-br twinkle" src="img/orn-star.webp" alt="" onerror="this.remove()">
+        </span>
+      </span>
+    </button>
+    <span class="hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V6a2 2 0 0 1 4 0v5"/><path d="M13 10a2 2 0 0 1 4 0v3"/><path d="M17 12a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2V9"/></svg>Chạm vào thư để mở</span>
+  </div>
+</div>
+
+<main id="page" inert>
+  <!-- 1. Đầu trang -->
+  <header class="hero" id="hero">
+    <img class="orn o1" src="img/orn-bells.webp" alt="" data-speed="-160" onerror="this.remove()">
+    <img class="orn o2" src="img/orn-wreath.webp" alt="" data-speed="-260" onerror="this.remove()">
+    <img class="orn o3" src="img/orn-star.webp" alt="" data-speed="-90" onerror="this.remove()">
+    <img class="orn o4" src="img/orn-bauble.webp" alt="" data-speed="-320" onerror="this.remove()">
+    <img class="orn o5" src="img/orn-stocking.webp" alt="" data-speed="-200" onerror="this.remove()">
+    <div class="herotext">
+      <p class="eyebrow">Gửi <b data-to></b> thân mến</p>
+      <h1 id="title" tabindex="-1">Giáng sinh an lành</h1>
+      <p class="sub">Một lá thư nhỏ, một bài hát, một quả cầu tuyết và ba hộp quà đang chờ bạn ở bên dưới.</p>
+      <a class="scrollcue" href="#letter" aria-label="Cuộn xuống đọc thư">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="morph" d="M12 1l2 6 6-3-3 6 6 2-6 2 3 6-6-3-2 6-2-6-6 3 3-6-6-2 6-2-3-6 6 3z"/></svg>
+        <span>Cuộn xuống</span>
+      </a>
+    </div>
+    <svg hidden aria-hidden="true">
+      <path id="shTree" d="M12 1l6 8h-3.5l5.5 7h-4.5l3.5 5H5l3.5-5H4l5.5-7H6z"/>
+      <path id="shStar" d="M12 1.5l3.1 6.9 7.4.7-5.6 5 1.7 7.4L12 17.7l-6.6 3.8 1.7-7.4-5.6-5 7.4-.7z"/>
+      <path id="shHeart" d="M12 21.5s-8-4.9-10.2-9.7C.3 8.4 2.5 4.5 6.3 4.5c2.3 0 3.9 1.3 5.7 3.4 1.8-2.1 3.4-3.4 5.7-3.4 3.8 0 6 3.9 4.5 7.3C20 16.6 12 21.5 12 21.5z"/>
+      <path id="shFlake" d="M12 1l2 6 6-3-3 6 6 2-6 2 3 6-6-3-2 6-2-6-6 3 3-6-6-2 6-2-3-6 6 3z"/>
+    </svg>
+  </header>
+
+  <!-- 2. Lá thư + đĩa than -->
+  <section class="band letterband" id="letter" aria-labelledby="lt">
+    <div class="stampwrap">
+      <article class="letter">
+        <img class="garland" src="img/garland.webp" alt="" onerror="this.remove()">
+        <img class="scene" src="img/letter-scene.webp" alt="Bàn tiệc Giáng sinh ấm áp bên cửa sổ tuyết, nến đỏ và cây thông" onerror="this.style.visibility='hidden'">
+        <div class="body">
+          <h2 id="lt" class="rv">Lá thư gửi bạn</h2>
+          <p class="date rv">Đêm 24 tháng 12 năm 2026</p>
+          <p class="greet rv">Gửi <span data-to></span> thân mến,</p>
+          <p class="rv">Năm 2026 sắp khép lại. Có những ngày bận đến quên cả bữa trưa, có những ngày chỉ muốn cuộn tròn trong chăn, và cũng có những ngày vui đến mức muốn kể cho cả thế giới. Dù là ngày nào, mình mong bạn biết rằng bạn đã làm rất tốt.</p>
+          <p class="rv">Đêm nay, hãy cho phép mình chậm lại một chút: một cốc cacao nóng, một bài hát quen, và những người mình thương ở bên cạnh. Nghe nói Ông già Noel năm nay hơi kẹt xe, nên mình gửi trước lá thư này cho chắc quà đến đúng giờ.</p>
+          <p class="rv">Mùa Noel này, mình chúc bạn:</p>
+          <ul class="wishes rv" id="wishes"></ul>
+          <p class="rv">Cảm ơn bạn đã là một phần thật đẹp trong năm của mình. Merry Christmas, và hẹn gặp bạn ở một năm mới thật rực rỡ!</p>
+          <div class="sign rv"><span>Thương mến,</span><b data-from></b></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="music rv" id="music">
+      <p class="mtitle">Bài hát dành tặng bạn</p>
+      <div class="deck">
+        <div class="vinyl" aria-hidden="true"><span class="grooves"></span><img class="label" id="label" alt=""><span class="hole"></span><span class="shine"></span></div>
+        <div class="sleeve"><img id="cover" alt=""></div>
+        <svg class="arm" viewBox="0 0 60 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="brassTube" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#8f651d"/>
+              <stop offset="35%" stop-color="#f6dfa0"/>
+              <stop offset="55%" stop-color="#fff2c8"/>
+              <stop offset="80%" stop-color="#cfa043"/>
+              <stop offset="100%" stop-color="#6b470c"/>
+            </linearGradient>
+            <radialGradient id="brassBase" cx="38%" cy="34%" r="68%">
+              <stop offset="0%" stop-color="#fbe3a4"/>
+              <stop offset="45%" stop-color="#d4a243"/>
+              <stop offset="85%" stop-color="#785212"/>
+              <stop offset="100%" stop-color="#3b2606"/>
+            </radialGradient>
+            <linearGradient id="ebonyWood" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3a261c"/>
+              <stop offset="55%" stop-color="#1f140e"/>
+              <stop offset="100%" stop-color="#110a07"/>
+            </linearGradient>
+          </defs>
+          <!-- Đế trục gimbal bậc thang tại (30, 22) -->
+          <circle cx="30" cy="22" r="18" fill="url(#ebonyWood)" stroke="url(#brassBase)" stroke-width="2.5"/>
+          <circle cx="30" cy="22" r="12.5" fill="none" stroke="#f2c46b55" stroke-width=".9"/>
+          <!-- Đối trọng đồng & gỗ mun phía sau trục -->
+          <rect x="23" y="1" width="14" height="9" rx="2.5" fill="url(#ebonyWood)" stroke="#cfa043" stroke-width="1.2"/>
+          <rect x="25" y="10" width="10" height="4" rx="1" fill="url(#brassTube)"/>
+          <!-- Cần đồng thau thuôn nhọn và cong nhẹ vào đầu kim -->
+          <path d="M27.2 28 L27.6 146 Q27.8 156 32.5 164 L39.2 175 L43.4 172.8 L36.5 161.5 Q32.4 154.5 32.4 146 L32.8 28 Z" fill="url(#brassTube)"/>
+          <!-- Khớp trục gimbal trung tâm -->
+          <circle cx="30" cy="22" r="8.5" fill="url(#brassBase)" stroke="#4a3108" stroke-width="1"/>
+          <circle cx="30" cy="22" r="4" fill="#fbe3a4" stroke="#6b470c" stroke-width=".8"/>
+          <circle cx="30" cy="22" r="1.6" fill="#2b1d14"/>
+          <!-- Đầu kim gỗ mun nghiêng & cần nâng mạ vàng -->
+          <g transform="rotate(-20 42 182)">
+            <rect x="37.5" y="169" width="9" height="4.5" rx="1" fill="url(#brassTube)" stroke="#5c3d0b" stroke-width=".6"/>
+            <rect x="34" y="173" width="16" height="22" rx="3" fill="url(#ebonyWood)" stroke="#f2c46b" stroke-width="1.1"/>
+            <rect x="37" y="177" width="10" height="12" rx="1.5" fill="#120b08" stroke="#f2c46b44" stroke-width=".7"/>
+            <path d="M50 181 C55 181 56 177 54 174" fill="none" stroke="#f2c46b" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="42" cy="193" r="1.8" fill="#f2c46b"/>
+          </g>
+        </svg>
+      </div>
+      <div class="now">
+        <strong id="songName" aria-live="polite">Đang chuẩn bị đĩa...</strong>
+        <small id="songBy"></small>
+        <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+      </div>
+      <div class="row ctrl">
+        <button class="btn ghost ic" id="prevSong" type="button" aria-label="Bài trước"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button class="btn gold ic big" id="toggle" type="button" aria-label="Phát nhạc"><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><svg class="pa" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="btn ghost ic" id="nextSong" type="button" aria-label="Bài kế"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+        <a class="btn ghost full" id="fullLink" href="https://music.apple.com" target="_blank" rel="noopener">Nghe trọn bài</a>
+      </div>
+      <ol class="tracks" id="tracks"></ol>
+      <p class="credit">Đoạn nghe thử 30 giây chính thức do Apple Music cung cấp, phát lặp lại. Bấm "Nghe trọn bài" để nghe đầy đủ, hoặc chọn bài khác trong danh sách.</p>
+    </div>
+    <svg class="seam seam-bot seam-pines" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="seam-pine-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#09211a" stop-opacity="0"/>
+          <stop offset="48%" stop-color="#0a1f24" stop-opacity=".65"/>
+          <stop offset="100%" stop-color="#0b1c26" stop-opacity="1"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="120" fill="url(#seam-pine-fade)"/>
+      <g fill="#fbf3e2" opacity=".42">
+        <circle cx="96" cy="24" r="1.2"/><circle cx="242" cy="14" r="1"/><circle cx="410" cy="30" r="1.4"/>
+        <circle cx="585" cy="18" r="1.1"/><circle cx="760" cy="12" r="1.5"/><circle cx="945" cy="26" r="1"/>
+        <circle cx="1130" cy="16" r="1.3"/><circle cx="1318" cy="24" r="1.2"/>
+      </g>
+      <path d="M0,120 L0,88 L28,68 L48,82 L76,56 L104,84 L132,64 L160,86 L195,52 L226,80 L254,66 L282,88 L314,58 L348,84 L380,62 L412,86 L446,50 L478,82 L512,64 L544,88 L578,56 L612,84 L646,66 L680,86 L716,48 L750,82 L784,62 L818,86 L852,54 L886,84 L920,66 L954,88 L988,52 L1022,82 L1056,62 L1090,86 L1126,56 L1160,84 L1194,64 L1228,88 L1264,50 L1298,82 L1332,64 L1366,86 L1402,58 L1440,84 L1440,120 Z" fill="#071813" opacity=".78"/>
+      <path d="M0,120 L0,96 L44,80 L88,96 L136,74 L182,94 L230,78 L278,98 L330,72 L378,96 L430,80 L482,98 L536,74 L588,94 L642,78 L694,98 L748,72 L800,96 L854,80 L908,98 L962,74 L1016,94 L1070,78 L1124,98 L1178,72 L1232,96 L1286,80 L1340,98 L1392,76 L1440,94 L1440,120 Z" fill="#0b1c26"/>
+    </svg>
+  </section>
+
+  <!-- 2b. Chuyến bay của ông già Noel -->
+  <section class="band flightband" id="flight" aria-labelledby="fl">
+    <div class="flightinner">
+      <p class="small rv">Theo dõi chuyến bay đêm 24</p>
+      <h2 id="fl" class="rv">Ông già Noel đang trên đường</h2>
+      <div class="board" id="board">
+        <div class="tile">
+          <div class="dial">
+            <small id="t1k">Điểm tiếp theo</small>
+            <b id="t1v">…</b>
+          </div>
+        </div>
+        <div class="tile tile-clock">
+          <div class="dial">
+            <svg class="watch-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="watch-ring" cx="50" cy="50" r="46"/>
+              <circle class="watch-track" cx="50" cy="50" r="41"/>
+              <g class="watch-ticks">
+                <line x1="50" y1="7" x2="50" y2="14" class="major"/>
+                <line x1="50" y1="7" x2="50" y2="11.5" transform="rotate(30 50 50)"/>
+                <line x1="50" y1="7" x2="50" y2="11.5" transform="rotate(60 50 50)"/>
+                <line x1="50" y1="7" x2="50" y2="14" class="major" transform="rotate(90 50 50)"/>
+                <line x1="50" y1="7" x2="50" y2="11.5" transform="rotate(120 50 50)"/>
+                <line x1="50" y1="7" x2="50" y2="11.5" transform="rotate(150 50 50)"/>
+                <line x1="50" y1="7" x2="50" y2="14" class="major" transform="rotate(180 50 50)"/>
+                <line x1="50" y1="7" x2="50" y2="11.5" transform="rotate(210 50 50)"/>
+                <line x1="50" y1="7" x2="50" y2="11.5" transform="rotate(240 50 50)"/>
+                <line x1="50" y1="7" x2="50" y2="14" class="major" transform="rotate(270 50 50)"/>
+                <line x1="50" y1="7" x2="50" y2="11.5" transform="rotate(300 50 50)"/>
+                <line x1="50" y1="7" x2="50" y2="11.5" transform="rotate(330 50 50)"/>
+              </g>
+              <g class="watch-numerals">
+                <text x="50" y="23">XII</text>
+                <text x="80" y="53">III</text>
+                <text x="50" y="83">VI</text>
+                <text x="20" y="53">IX</text>
+              </g>
+              <line id="hHand" class="hand-hour" x1="50" y1="54" x2="50" y2="27"/>
+              <line id="mHand" class="hand-min" x1="50" y1="56" x2="50" y2="18"/>
+              <line id="sHand" class="hand-sec" x1="50" y1="59" x2="50" y2="14"/>
+              <circle class="watch-pin" cx="50" cy="50" r="3.4"/>
+              <circle class="watch-pin-core" cx="49.4" cy="49.4" r="1.1"/>
+            </svg>
+            <small>Giờ hiện hành</small>
+            <b id="tNow" class="clock-now" aria-live="off">00:00:00</b>
+            <span class="clock-eta"><span id="t2k">Đến sau</span> · <b id="t2v" aria-live="off">…</b></span>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="dial">
+            <small>Số quà đã phát</small>
+            <b id="t3v" aria-live="off">0</b>
+          </div>
+        </div>
+      </div>
+      <p class="tstatus" id="tstatus" aria-live="polite"></p>
+      <p class="fstatus" id="fstatus">Cuộn xuống để ông nổ máy, bốc đầu rời Bắc Cực.</p>
+      <div class="flightmap">
+        <figure class="postcard" id="postcard" aria-hidden="true"><img id="pcImg" alt=""><figcaption id="pcCap"></figcaption></figure>
+        <svg id="fmap" viewBox="0 0 1000 560" aria-hidden="true">
+          <image id="fmapImg" x="0" y="0" width="1000" height="560" preserveAspectRatio="none" href="img/map-wide.webp"/>
+          <path id="froute-bg" class="route-bg" d=""/>
+          <path id="froute" class="route" d=""/>
+          <g id="fstops"></g>
+        </svg>
+        <div class="sleigh moto" id="sleigh" aria-hidden="true"><div class="wl"><img class="l wb" src="img/moto-wheel-back.webp" alt=""><img class="l wf" src="img/moto-wheel-front.webp" alt=""><img class="l" src="img/moto-rest.webp" alt=""></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Quả cầu tuyết -->
+  <section class="band globeband" id="globe" aria-labelledby="gt">
+    <svg class="seam seam-top seam-curtain" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="seam-velvet" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#060e18"/>
+          <stop offset="55%" stop-color="#1d0610"/>
+          <stop offset="100%" stop-color="#3d0510"/>
+        </linearGradient>
+        <linearGradient id="seam-drape" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7a0a1d"/>
+          <stop offset="65%" stop-color="#4e0613"/>
+          <stop offset="100%" stop-color="#3d0510" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="110" fill="url(#seam-velvet)"/>
+      <path d="M0,0 L1440,0 L1440,36 Q1320,86 1200,42 Q1080,88 960,44 Q840,90 720,46 Q600,90 480,44 Q360,88 240,42 Q120,86 0,36 Z" fill="#060e18"/>
+      <path d="M0,36 Q120,86 240,42 Q360,88 480,44 Q600,90 720,46 Q840,90 960,44 Q1080,88 1200,42 Q1320,86 1440,36 L1440,76 Q1320,104 1200,72 Q1080,104 960,72 Q840,104 720,74 Q600,104 480,72 Q360,104 240,72 Q120,104 0,76 Z" fill="url(#seam-drape)" opacity=".85"/>
+      <path d="M0,36 Q120,86 240,42 Q360,88 480,44 Q600,90 720,46 Q840,90 960,44 Q1080,88 1200,42 Q1320,86 1440,36" fill="none" stroke="#f2c46b" stroke-width="2" opacity=".78"/>
+    </svg>
+    <div class="globetext">
+      <h2 id="gt" class="rv">Lắc quả cầu, nhận điều ước 2027</h2>
+      <p class="rv">Mỗi lần lắc, tuyết sẽ bay lên và một điều tốt đẹp của năm mới hiện ra.</p>
+      <p class="dream" id="dream" aria-live="polite">Quả cầu đang chờ bạn lắc.</p>
+      <button class="btn gold" id="shake" type="button">Lắc quả cầu</button>
+    </div>
+    <button class="globe" id="globeBtn" type="button" aria-label="Lắc quả cầu tuyết để xem hình Giáng sinh tiếp theo">
+      <span class="glow" aria-hidden="true"></span>
+      <img src="img/snow-globe.webp" alt="" onerror="this.parentElement.classList.add('noimg');this.remove()">
+      <canvas id="globeSnow" aria-hidden="true"></canvas>
+    </button>
+  </section>
+
+  <!-- 3b. Ô cửa sổ phủ sương -->
+  <section class="band frostband" id="frost" aria-labelledby="fr">
+    <svg class="seam seam-top seam-icicles" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="seam-frost-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3d0510"/>
+          <stop offset="48%" stop-color="#191b1c"/>
+          <stop offset="100%" stop-color="#0b2a21"/>
+        </linearGradient>
+        <linearGradient id="seam-ice-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e8f6ff" stop-opacity=".82"/>
+          <stop offset="55%" stop-color="#a8d5ea" stop-opacity=".46"/>
+          <stop offset="100%" stop-color="#7eb6d4" stop-opacity=".12"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="110" fill="url(#seam-frost-bg)"/>
+      <path d="M0,0 L1440,0 L1440,26 L1404,48 L1378,24 L1344,68 L1316,28 L1278,52 L1242,22 L1204,76 L1172,26 L1130,50 L1094,20 L1056,64 L1022,26 L980,46 L944,22 L904,74 L870,28 L828,50 L792,20 L752,66 L718,26 L676,48 L640,22 L600,78 L566,28 L524,52 L488,22 L450,64 L414,26 L372,48 L336,20 L298,72 L262,28 L220,50 L184,22 L146,66 L110,26 L68,48 L34,24 L0,46 Z" fill="url(#seam-ice-fill)"/>
+      <path d="M0,46 L34,24 L68,48 L110,26 L146,66 L184,22 L220,50 L262,28 L298,72 L336,20 L372,48 L414,26 L450,64 L488,22 L524,52 L566,28 L600,78 L640,22 L676,48 L718,26 L752,66 L792,20 L828,50 L870,28 L904,74 L944,22 L980,46 L1022,26 L1056,64 L1094,20 L1130,50 L1172,26 L1204,76 L1242,22 L1278,52 L1316,28 L1344,68 L1378,24 L1404,48 L1440,26" fill="none" stroke="#eff9ff" stroke-width="1.5" opacity=".65"/>
+    </svg>
+    <p class="small rv">Đêm lạnh, kính mờ sương</p>
+    <h2 id="fr" class="rv">Lau kính, đọc lời nhắn</h2>
+    <p class="rv lead"><span class="only-mouse">Rê chuột</span><span class="only-touch">Dùng ngón tay</span> lau lớp sương trên ô cửa. Có ai đó đã viết gì lên kính…</p>
+    <div class="window" id="window">
+      <div class="glass">
+        <img class="view" src="img/letter-scene.webp" alt="">
+        <p class="note" id="luck"><span>Bình an</span><span>May mắn</span><span>An khang</span><span>Hạnh phúc</span></p>
+        <canvas id="fog" aria-hidden="true"></canvas>
+      </div>
+      <img class="frame" src="img/window-frame.webp" alt="" width="1261" height="1065">
+    </div>
+    <div class="row center"><button class="btn ghost" id="wipe" type="button">Lau sạch cả ô kính</button></div>
+    <svg class="seam seam-bot seam-fairylights" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="seam-pine-swag" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#123a2e" stop-opacity="0"/>
+          <stop offset="65%" stop-color="#0d2f25" stop-opacity=".7"/>
+          <stop offset="100%" stop-color="#0b2a21" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="seam-bokeh" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff4c7" stop-opacity=".95"/>
+          <stop offset="38%" stop-color="#f2c46b" stop-opacity=".75"/>
+          <stop offset="100%" stop-color="#f2c46b" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="seam-bokeh-red" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffd6de" stop-opacity=".95"/>
+          <stop offset="38%" stop-color="#e62e4d" stop-opacity=".75"/>
+          <stop offset="100%" stop-color="#e62e4d" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="seam-bokeh-green" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#d8ffe6" stop-opacity=".95"/>
+          <stop offset="38%" stop-color="#22c55e" stop-opacity=".75"/>
+          <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="seam-bokeh-blue" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#dff2ff" stop-opacity=".95"/>
+          <stop offset="38%" stop-color="#38bdf8" stop-opacity=".75"/>
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1440" height="110" fill="url(#seam-pine-swag)"/>
+      <path d="M0,48 C240,86 480,14 720,52 C960,90 1200,18 1440,54" fill="none" stroke="#071d17" stroke-width="10" stroke-linecap="round" opacity=".72"/>
+      <path d="M0,48 C240,86 480,14 720,52 C960,90 1200,18 1440,54" fill="none" stroke="#b8862a" stroke-width="1.4" opacity=".55"/>
+      <g>
+        <circle class="bulb" cx="90" cy="60" r="14" fill="url(#seam-bokeh)"/><circle class="bulb" cx="210" cy="68" r="16" fill="url(#seam-bokeh-red)"/>
+        <circle class="bulb" cx="340" cy="54" r="13" fill="url(#seam-bokeh-green)"/><circle class="bulb" cx="470" cy="36" r="17" fill="url(#seam-bokeh-blue)"/>
+        <circle class="bulb" cx="600" cy="40" r="14" fill="url(#seam-bokeh)"/><circle class="bulb" cx="720" cy="52" r="18" fill="url(#seam-bokeh-red)"/>
+        <circle class="bulb" cx="850" cy="66" r="14" fill="url(#seam-bokeh-green)"/><circle class="bulb" cx="980" cy="68" r="16" fill="url(#seam-bokeh-blue)"/>
+        <circle class="bulb" cx="1110" cy="52" r="13" fill="url(#seam-bokeh)"/><circle class="bulb" cx="1240" cy="36" r="17" fill="url(#seam-bokeh-red)"/>
+        <circle class="bulb" cx="1360" cy="44" r="14" fill="url(#seam-bokeh-green)"/>
+      </g>
+    </svg>
+  </section>
+
+  <!-- 3c. Trang trí cây thông -->
+  <section class="band treeband" id="tree" aria-labelledby="tr">
+    <div class="treetext">
+      <p class="small rv">Cây thông còn trống</p>
+      <h2 id="tr" class="rv">Cùng trang trí cây thông</h2>
+      <p class="rv">Kéo từng món treo lên cây, hoặc bấm vào món đó. Gắn ngôi sao lên ngọn để bật đèn.</p>
+      <div class="tray" id="tray">
+        <button class="deco" type="button" data-slot="0" aria-label="Treo quả châu đỏ"><img src="img/orn-bauble.webp" alt=""></button>
+        <button class="deco" type="button" data-slot="1" aria-label="Treo chùm chuông"><img src="img/orn-bells.webp" alt=""></button>
+        <button class="deco" type="button" data-slot="2" aria-label="Treo người tuyết"><img src="img/item-snowman.webp" alt=""></button>
+        <button class="deco" type="button" data-slot="3" aria-label="Treo chiếc tất"><img src="img/orn-stocking.webp" alt=""></button>
+        <button class="deco star" type="button" data-slot="top" aria-label="Gắn ngôi sao lên ngọn cây"><img src="img/orn-star.webp" alt=""></button>
+      </div>
+      <p class="treemsg" id="treemsg" aria-live="polite"></p>
+      <button class="btn ghost" id="untree" type="button" hidden>Tháo đồ, trang trí lại</button>
+    </div>
+    <div class="treebox" id="treebox">
+      <div class="lights" id="lights" aria-hidden="true"></div>
+      <img class="treeimg" src="img/tree.webp" alt="Cây thông Noel" width="1200" height="1600">
+    </div>
+    <svg class="seam seam-bot seam-snowhills" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="seam-hill-back" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#20435e"/>
+          <stop offset="100%" stop-color="#11273b"/>
+        </linearGradient>
+        <linearGradient id="seam-hill-front" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#132b42"/>
+          <stop offset="100%" stop-color="#0b1a2a"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,120 L0,64 Q220,24 460,58 T940,50 T1440,60 L1440,120 Z" fill="url(#seam-hill-back)" opacity=".88"/>
+      <path d="M0,64 Q220,24 460,58 T940,50 T1440,60" fill="none" stroke="#9ec4e2" stroke-width="1.5" opacity=".32"/>
+      <path d="M0,120 L0,82 Q260,104 540,70 T1060,76 T1440,68 L1440,120 Z" fill="url(#seam-hill-front)"/>
+      <path d="M0,82 Q260,104 540,70 T1060,76 T1440,68" fill="none" stroke="#c9e0f2" stroke-width="1.4" opacity=".28"/>
+    </svg>
+  </section>
+
+  <!-- 3d. Trò chơi thả quà -->
+  <section class="band dropband" id="drop" aria-labelledby="dp">
+    <p class="small rv">Trò chơi nhỏ</p>
+    <h2 id="dp" class="rv">Thả quà vào ống khói</h2>
+    <p class="rv lead">Xe tuần lộc bay qua các mái nhà. <span class="only-mouse">Bấm vào khung chơi (hoặc nhấn phím cách)</span><span class="only-touch">Chạm vào khung chơi</span> để thả quà, lọt đúng ống khói mới được tính. Bạn có 30 giây!</p>
+    <div class="game" id="game" tabindex="0" aria-label="Khung trò chơi thả quà. Nhấn phím cách hoặc Enter để thả quà.">
+      <canvas id="gameCv" aria-hidden="true"></canvas>
+      <div class="hud"><span>Quà <b id="gScore" aria-live="polite">0</b></span><span>Còn <b id="gTime">30</b> giây</span><span>Kỷ lục <b id="gBest">0</b></span></div>
+      <div class="gover" id="gOver">
+        <p class="gtitle" id="gTitle">Sẵn sàng giúp ông già Noel chưa?</p>
+        <p class="gmsg" id="gMsg">Canh xe bay ngang ống khói rồi thả quà nhé.</p>
+        <button class="btn gold" id="gStart" type="button">Bắt đầu</button>
+      </div>
+    </div>
+    <div class="row center"><button class="btn ghost" id="gDrop" type="button" disabled>Thả quà</button></div>
+    <svg class="seam seam-bot seam-snowbank" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,120 L0,78 C280,26 560,96 860,48 C1100,10 1290,56 1440,42 L1440,120 Z" fill="#e6dac4" opacity=".55"/>
+      <path d="M0,120 L0,86 C280,36 560,102 860,56 C1100,20 1290,64 1440,50 L1440,120 Z" fill="#f7efe0"/>
+      <path d="M0,86 C280,36 560,102 860,56 C1100,20 1290,64 1440,50" fill="none" stroke="#a3122a" stroke-width="2.5" opacity=".88"/>
+      <path d="M0,90 C280,40 560,106 860,60 C1100,24 1290,68 1440,54" fill="none" stroke="#f2c46b" stroke-width="1.4" opacity=".9"/>
+    </svg>
+  </section>
+
+  <!-- 4. Mở quà -->
+  <section class="band giftband" id="gifts" aria-labelledby="gf">
+    <p class="small rv">Rút quà Giáng sinh</p>
+    <h2 id="gf" class="rv">Ba hộp quà, một món là <em>của bạn</em></h2>
+    <p class="rv"><span class="only-mouse">Rê chuột để lắc thử, bấm để mở.</span><span class="only-touch">Chạm vào một hộp để mở.</span> Mỗi lần mở là một món quà và một lời chúc khác nhau.</p>
+    <div class="boxes" id="boxes">
+      <button class="box" type="button" data-c="green" aria-label="Mở hộp quà xanh"><img class="bodyimg" src="img/gift-green.webp" alt=""><img class="lid" src="img/gift-green.webp" alt=""></button>
+      <button class="box" type="button" data-c="red" aria-label="Mở hộp quà đỏ"><img class="bodyimg" src="img/gift-red.webp" alt=""><img class="lid" src="img/gift-red.webp" alt=""></button>
+      <button class="box" type="button" data-c="cream" aria-label="Mở hộp quà kem"><img class="bodyimg" src="img/gift-cream.webp" alt=""><img class="lid" src="img/gift-cream.webp" alt=""></button>
+    </div>
+    <div class="tag" id="tag" hidden aria-live="polite">
+      <img id="tagImg" alt="">
+      <div>
+        <p class="small">Bạn vừa mở được</p>
+        <h3 id="tagName"></h3>
+        <p id="tagNote"></p>
+        <blockquote id="tagWish"></blockquote>
+      </div>
+    </div>
+    <div class="row center">
+      <button class="btn ghostdark" id="rewrap" type="button" hidden>Gói lại cả ba hộp</button>
+    </div>
+  </section>
+
+  <!-- 5. Gửi lại lời chúc + sổ lưu bút (Google Sheet qua apps-script/Code.gs) -->
+  <section class="band replyband" id="reply" aria-labelledby="rp">
+    <svg class="seam seam-top seam-lace" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,0 L1440,0 L1440,26 Q1410,56 1380,26 Q1350,56 1320,26 Q1290,56 1260,26 Q1230,56 1200,26 Q1170,56 1140,26 Q1110,56 1080,26 Q1050,56 1020,26 Q990,56 960,26 Q930,56 900,26 Q870,56 840,26 Q810,56 780,26 Q750,56 720,26 Q690,56 660,26 Q630,56 600,26 Q570,56 540,26 Q510,56 480,26 Q450,56 420,26 Q390,56 360,26 Q330,56 300,26 Q270,56 240,26 Q210,56 180,26 Q150,56 120,26 Q90,56 60,26 Q30,56 0,26 Z" fill="#eadcc2"/>
+      <path d="M0,26 Q30,56 60,26 Q90,56 120,26 Q150,56 180,26 Q210,56 240,26 Q270,56 300,26 Q330,56 360,26 Q390,56 420,26 Q450,56 480,26 Q510,56 540,26 Q570,56 600,26 Q630,56 660,26 Q690,56 720,26 Q750,56 780,26 Q810,56 840,26 Q870,56 900,26 Q930,56 960,26 Q990,56 1020,26 Q1050,56 1080,26 Q1110,56 1140,26 Q1170,56 1200,26 Q1230,56 1260,26 Q1290,56 1320,26 Q1350,56 1380,26 Q1410,56 1440,26" fill="none" stroke="#c99a3e" stroke-width="1.4" opacity=".6"/>
+    </svg>
+    <p class="small rv">Trang lưu bút đêm Giáng sinh</p>
+    <h2 id="rp" class="rv">Gửi chút ấm áp cho người đến sau</h2>
+    <p class="rv lead">Giữa đêm đông lấp lánh ánh nến, xin bạn viết đôi dòng thương mến và chọn một sticker thật xinh. Lời chúc ấy sẽ được treo lên trang lưu bút bên dưới, như một ngọn đèn nhỏ sưởi ấm những ai ghé qua sau mình.</p>
+    <form class="wishform rv" id="wf" novalidate>
+      <input name="name" maxlength="60" autocomplete="name" placeholder="Tên của bạn" aria-label="Tên của bạn" required>
+      <textarea name="message" maxlength="600" rows="4" placeholder="Lời chúc Giáng sinh dành cho mọi người" aria-label="Lời chúc" required></textarea>
+      <fieldset class="sticker-pick">
+        <legend>Chọn sticker đính kèm (không bắt buộc)</legend>
+        <div class="stk-grid" id="stkGrid">
+          <button type="button" class="stk" data-stk="item-snowman" aria-pressed="false" aria-label="Người tuyết"><img src="img/item-snowman.webp" alt="" loading="lazy"></button>
+          <button type="button" class="stk" data-stk="item-cocoa" aria-pressed="false" aria-label="Cacao nóng"><img src="img/item-cocoa.webp" alt="" loading="lazy"></button>
+          <button type="button" class="stk" data-stk="item-candle" aria-pressed="false" aria-label="Nến ấm"><img src="img/item-candle.webp" alt="" loading="lazy"></button>
+          <button type="button" class="stk" data-stk="item-star" aria-pressed="false" aria-label="Ngôi sao"><img src="img/item-star.webp" alt="" loading="lazy"></button>
+          <button type="button" class="stk" data-stk="orn-bells" aria-pressed="false" aria-label="Chuông vàng"><img src="img/orn-bells.webp" alt="" loading="lazy"></button>
+          <button type="button" class="stk" data-stk="orn-wreath" aria-pressed="false" aria-label="Vòng nguyệt quế"><img src="img/orn-wreath.webp" alt="" loading="lazy"></button>
+          <button type="button" class="stk" data-stk="orn-bauble" aria-pressed="false" aria-label="Quả châu"><img src="img/orn-bauble.webp" alt="" loading="lazy"></button>
+          <button type="button" class="stk" data-stk="orn-stocking" aria-pressed="false" aria-label="Tất Noel"><img src="img/orn-stocking.webp" alt="" loading="lazy"></button>
+          <button type="button" class="stk" data-stk="holly" aria-pressed="false" aria-label="Lá nhựa ruồi"><img src="img/holly.webp" alt="" loading="lazy"></button>
+          <button type="button" class="stk" data-stk="wax-seal" aria-pressed="false" aria-label="Dấu sáp"><img src="img/wax-seal.webp" alt="" loading="lazy"></button>
+        </div>
+      </fieldset>
+      <label class="file"><input type="file" name="photo" accept="image/*"><span id="wfFile">+ Gửi kèm một tấm ảnh (không bắt buộc)</span><img id="wfPrev" alt="Ảnh bạn chọn" hidden></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn gold" type="submit" id="wfBtn">Gửi lời chúc</button>
+      <p class="wfmsg" id="wfMsg" aria-live="polite"></p>
+    </form>
+    <div class="wall" id="wall" hidden>
+      <h3 class="walltitle">Sổ lưu bút</h3>
+      <div class="walllist" id="wallList"></div>
+    </div>
+  </section>
+
+  <footer class="foot">Giáng sinh 2026 · Nhạc: đoạn nghe thử của Apple Music · Hiệu ứng âm thanh: Pixabay</footer>
+</main>
+
+<!-- Ông già Noel chạy xe máy lượn chào khi vừa mở thiệp (các lớp ảnh chồng khít nhau, js/main.js: santaRide) -->
+<div class="ride" id="ride" hidden>
+  <p class="bubble" id="rideSay" role="status" aria-live="polite"></p>
+  <div class="mover" aria-hidden="true"><div class="flip"><div class="tilt">
+    <img class="l wb" src="img/moto-wheel-back.webp" alt="">
+    <img class="l wf" src="img/moto-wheel-front.webp" alt="">
+    <img class="l" src="img/moto-body.webp" alt="">
+    <img class="l sack" src="img/moto-sack.webp" alt="">
+    <div class="l rider">
+      <img class="l" src="img/santa-body.webp" alt="">
+      <img class="l head" src="img/santa-head.webp" alt="">
+      <img class="l head wink" src="img/santa-head-wink.webp" alt="">
+      <img class="l pom" src="img/santa-hat-pom.webp" alt="">
+    </div>
+    <img class="l spark" src="img/fx-spark.webp" alt="">
+  </div></div></div>
+</div>
+<button class="btn ghost rideskip" id="rideSkip" type="button" hidden>Bỏ qua</button>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MorphSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
