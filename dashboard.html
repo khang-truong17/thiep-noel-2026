@@ -484,6 +484,228 @@ img{max-width:100%;display:block}
   margin-bottom:3px;
 }
 
+/* Donut Chart */
+.donut-layout{
+  display:grid;
+  grid-template-columns:minmax(180px, 224px) minmax(0,1fr);
+  gap:18px 22px;
+  align-items:center;
+}
+.donut-stage{
+  position:relative;
+  width:100%;
+  max-width:224px;
+  aspect-ratio:1/1;
+  margin:0 auto;
+}
+.donut-svg{
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+.donut-seg{
+  cursor:pointer;
+  transition:stroke-width 0.18s ease, opacity 0.18s ease;
+  outline:none;
+}
+.donut-legend{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:8px;
+}
+.donut-legend-item{
+  display:grid;
+  grid-template-columns:12px minmax(0,1fr) auto;
+  gap:9px;
+  align-items:center;
+  padding:6px 10px;
+  border-radius:9px;
+  background:rgba(6,24,18,0.52);
+  border:1px solid rgba(242,196,107,0.16);
+  cursor:pointer;
+  transition:background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+}
+.donut-legend-item:hover,
+.donut-legend-item:focus-visible,
+.donut-legend-item.is-active{
+  background:rgba(242,196,107,0.12);
+  border-color:rgba(242,196,107,0.48);
+}
+.donut-legend-item.is-dim{
+  opacity:0.45;
+}
+.donut-swatch{
+  width:11px;
+  height:11px;
+  border-radius:3px;
+  flex-shrink:0;
+}
+.donut-name{
+  font-size:13px;
+  font-weight:600;
+  color:var(--cream);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.donut-stat{
+  font-size:12.5px;
+  color:var(--gold);
+  font-weight:600;
+  white-space:nowrap;
+}
+
+/* Conversion Funnel Chart */
+.funnel-wrap{
+  position:relative;
+  width:100%;
+}
+.funnel-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:0;
+}
+.funnel-step{
+  display:grid;
+  gap:5px;
+}
+.funnel-meta{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px;
+  font-size:13.5px;
+}
+.funnel-label{
+  font-weight:600;
+  color:var(--cream);
+}
+.funnel-nums{
+  font-size:13px;
+  color:var(--gold);
+  font-weight:600;
+  white-space:nowrap;
+}
+.funnel-nums .funnel-of-views{
+  color:var(--mut);
+  font-weight:400;
+  margin-left:4px;
+}
+.funnel-bar-svg{
+  display:block;
+  width:100%;
+  height:28px;
+}
+.funnel-connector{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:24px;
+  position:relative;
+}
+.funnel-connector::before{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:1px;
+  background:rgba(242,196,107,0.24);
+  transform:translateX(-50%);
+}
+.funnel-conv-pill{
+  position:relative;
+  z-index:1;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--pine-deep);
+  border:1px solid rgba(242,196,107,0.34);
+  color:#d9f7ea;
+  font-size:11.5px;
+  font-weight:600;
+  line-height:1.45;
+  white-space:nowrap;
+}
+
+/* Hourly Activity Chart */
+.hourly-wrap{
+  position:relative;
+  width:100%;
+  overflow-x:auto;
+  padding-bottom:4px;
+}
+.hourly-svg{
+  display:block;
+  width:100%;
+  min-width:460px;
+  height:auto;
+}
+
+/* Top Recipients Chart */
+.recip-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:11px;
+}
+.recip-row{
+  display:grid;
+  grid-template-columns:22px minmax(0,1fr);
+  gap:4px 10px;
+  align-items:center;
+}
+.recip-rank{
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--brass);
+  text-align:center;
+  align-self:start;
+  padding-top:2px;
+}
+.recip-body{
+  display:grid;
+  gap:5px;
+}
+.recip-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+  font-size:13.5px;
+}
+.recip-name{
+  color:var(--cream);
+  font-weight:600;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.recip-stat{
+  color:var(--gold);
+  font-size:12.5px;
+  font-weight:600;
+  white-space:nowrap;
+}
+.recip-stat .recip-pct{
+  color:var(--mut);
+  font-weight:400;
+  margin-left:4px;
+}
+.recip-bar-svg{
+  display:block;
+  width:100%;
+  height:12px;
+}
+
 /* Interaction horizontal bars */
 .bar-list{
   list-style:none;
@@ -760,6 +982,10 @@ tbody tr:hover{background:rgba(242,196,107,0.06)}
   .sheet-form{grid-template-columns:1fr}
   .kpi-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
 }
+@media (max-width:520px){
+  .donut-layout{grid-template-columns:1fr}
+  .donut-stage{max-width:196px}
+}
 @media (max-width:460px){
   .kpi-grid{grid-template-columns:1fr}
   .wishes-list{grid-template-columns:1fr}
@@ -914,6 +1140,56 @@ tbody tr:hover{background:rgba(242,196,107,0.06)}
       <div class="chart-wrap" id="trendContainer"></div>
     </section>
 
+    <!-- 3A-bis. Donut & Conversion Funnel -->
+    <div class="grid-two">
+      <section class="card" aria-labelledby="donutTitle">
+        <div class="sec-head">
+          <div>
+            <h2 id="donutTitle">Tỷ trọng tương tác</h2>
+            <p class="sec-sub">Cơ cấu % giữa các hoạt động tương tác và lời chúc</p>
+          </div>
+          <span class="pill num" id="donutTotalPill">0 lượt</span>
+        </div>
+        <div id="donutContainer"></div>
+      </section>
+
+      <section class="card" aria-labelledby="funnelTitle">
+        <div class="sec-head">
+          <div>
+            <h2 id="funnelTitle">Phễu chuyển đổi hành trình</h2>
+            <p class="sec-sub">Từ lúc xem thiệp đến mở phong bì, tương tác và gửi lời chúc</p>
+          </div>
+          <span class="pill num" id="funnelRatePill">Chuyển đổi: 0%</span>
+        </div>
+        <div id="funnelContainer"></div>
+      </section>
+    </div>
+
+    <!-- 3A-ter. 24h Hourly Activity & Top Recipients -->
+    <div class="grid-two">
+      <section class="card" aria-labelledby="hourlyTitle">
+        <div class="sec-head">
+          <div>
+            <h2 id="hourlyTitle">Nhịp hoạt động theo giờ</h2>
+            <p class="sec-sub">Tổng hợp theo giờ (00h–23h) từ nhật ký sự kiện và sổ lưu bút</p>
+          </div>
+          <span class="pill num" id="hourlyPeakPill">Chưa có dữ liệu</span>
+        </div>
+        <div class="hourly-wrap" id="hourlyContainer"></div>
+      </section>
+
+      <section class="card" aria-labelledby="recipientTitle">
+        <div class="sec-head">
+          <div>
+            <h2 id="recipientTitle">Top người nhận</h2>
+            <p class="sec-sub">Xếp hạng người nhận theo lượt xem và tỷ trọng</p>
+          </div>
+          <span class="pill num" id="recipientTotalPill">0 người nhận</span>
+        </div>
+        <div id="recipientContainer"></div>
+      </section>
+    </div>
+
     <!-- 3B & 3C. Interaction breakdown & Stickers -->
     <div class="grid-two">
       <section class="card" aria-labelledby="interTitle">
@@ -1012,12 +1288,12 @@ tbody tr:hover{background:rgba(242,196,107,0.06)}
   });
 
   const INTERACTION_META = Object.freeze([
-    { key: 'play', label: 'Phát nhạc', tone: '' },
-    { key: 'globe', label: 'Lắc quả cầu', tone: 'is-emerald' },
-    { key: 'wipe', label: 'Lau kính', tone: '' },
-    { key: 'tree', label: 'Trang trí cây thông', tone: 'is-emerald' },
-    { key: 'game', label: 'Chơi thả quà', tone: '' },
-    { key: 'wish', label: 'Gửi lời chúc', tone: 'is-crimson' }
+    { key: 'play', label: 'Phát nhạc', shortLabel: 'Phát nhạc', tone: '', color: '#f2c46b' },
+    { key: 'globe', label: 'Lắc quả cầu', shortLabel: 'Lắc quả cầu', tone: 'is-emerald', color: '#34d399' },
+    { key: 'wipe', label: 'Lau kính', shortLabel: 'Lau kính', tone: '', color: '#7dd3c0' },
+    { key: 'tree', label: 'Trang trí cây thông', shortLabel: 'Cây thông', tone: 'is-emerald', color: '#c99a3e' },
+    { key: 'game', label: 'Chơi thả quà', shortLabel: 'Thả quà', tone: '', color: '#e59560' },
+    { key: 'wish', label: 'Gửi lời chúc', shortLabel: 'Lời chúc', tone: 'is-crimson', color: '#d6334c' }
   ]);
 
   const EVENT_LABELS = Object.freeze({
@@ -1548,6 +1824,720 @@ tbody tr:hover{background:rgba(242,196,107,0.06)}
     container.append(svg, tooltip);
   }
 
+  /* ---------- 1. Interactive SVG Donut Chart ---------- */
+  function renderDonutChart(counts) {
+    const container = $('donutContainer');
+    container.replaceChildren();
+
+    const items = INTERACTION_META.map(meta => ({
+      key: meta.key,
+      label: meta.shortLabel || meta.label,
+      color: meta.color,
+      count: toNonNegInt(counts[meta.key])
+    }));
+    const total = items.reduce((s, it) => s + it.count, 0);
+
+    $('donutTotalPill').textContent = `${nf.format(total)} lượt`;
+
+    if (total === 0) {
+      container.append(
+        createEmptyState(
+          'Chưa có dữ liệu tỷ trọng',
+          'Khi có lượt phát nhạc, lắc quả cầu, lau kính, trang trí cây thông, thả quà hoặc lời chúc, biểu đồ Donut sẽ tự động vẽ.'
+        )
+      );
+      return;
+    }
+
+    const layout = document.createElement('div');
+    layout.className = 'donut-layout';
+
+    const stage = document.createElement('div');
+    stage.className = 'donut-stage';
+
+    const size = 220;
+    const cx = size / 2;
+    const cy = size / 2;
+    const radius = 78;
+    const baseStroke = 26;
+    const activeStroke = 32;
+    const circ = 2 * Math.PI * radius;
+
+    const svg = svgEl('svg', {
+      class: 'donut-svg',
+      viewBox: `0 0 ${size} ${size}`,
+      role: 'img',
+      'aria-label': `Biểu đồ Donut tỷ trọng tương tác, tổng ${nf.format(total)} lượt`
+    });
+
+    // Background ring track
+    svg.append(
+      svgEl('circle', {
+        cx,
+        cy,
+        r: radius,
+        fill: 'none',
+        stroke: 'rgba(4,16,12,0.82)',
+        'stroke-width': baseStroke
+      })
+    );
+
+    const centerVal = svgEl('text', {
+      x: cx,
+      y: cy - 2,
+      'text-anchor': 'middle',
+      fill: '#fbf3e2',
+      'font-size': 30,
+      'font-weight': 600,
+      'font-family': 'Cormorant Garamond, Georgia, serif',
+      style: 'font-variant-numeric:tabular-nums'
+    });
+    centerVal.textContent = nf.format(total);
+
+    const centerLbl = svgEl('text', {
+      x: cx,
+      y: cy + 18,
+      'text-anchor': 'middle',
+      fill: '#c4d8cf',
+      'font-size': 12,
+      'font-weight': 600,
+      'font-family': 'Be Vietnam Pro, system-ui, sans-serif'
+    });
+    centerLbl.textContent = 'Tổng lượt';
+
+    const centerPct = svgEl('text', {
+      x: cx,
+      y: cy + 34,
+      'text-anchor': 'middle',
+      fill: '#f2c46b',
+      'font-size': 11.5,
+      'font-weight': 600,
+      'font-family': 'Be Vietnam Pro, system-ui, sans-serif',
+      style: 'font-variant-numeric:tabular-nums'
+    });
+    centerPct.textContent = '100%';
+
+    const tooltip = document.createElement('div');
+    tooltip.className = 'chart-tooltip num';
+    tooltip.hidden = true;
+
+    const legend = document.createElement('ul');
+    legend.className = 'donut-legend';
+
+    const segEls = new Map();
+    const legEls = new Map();
+
+    function setActive(key) {
+      if (!key) {
+        centerVal.textContent = nf.format(total);
+        centerLbl.textContent = 'Tổng lượt';
+        centerPct.textContent = '100%';
+        centerVal.setAttribute('fill', '#fbf3e2');
+        segEls.forEach(el => {
+          el.setAttribute('stroke-width', baseStroke);
+          el.style.opacity = '1';
+        });
+        legEls.forEach(el => {
+          el.classList.remove('is-active', 'is-dim');
+        });
+        tooltip.hidden = true;
+        return;
+      }
+
+      const target = items.find(i => i.key === key);
+      if (!target) return;
+
+      const pctText = formatPercent(target.count, total);
+      centerVal.textContent = nf.format(target.count);
+      centerLbl.textContent = target.label;
+      centerPct.textContent = pctText;
+      centerVal.setAttribute('fill', target.color);
+
+      segEls.forEach((el, k) => {
+        if (k === key) {
+          el.setAttribute('stroke-width', activeStroke);
+          el.style.opacity = '1';
+        } else {
+          el.setAttribute('stroke-width', baseStroke);
+          el.style.opacity = '0.32';
+        }
+      });
+
+      legEls.forEach((el, k) => {
+        if (k === key) {
+          el.classList.add('is-active');
+          el.classList.remove('is-dim');
+        } else {
+          el.classList.remove('is-active');
+          el.classList.add('is-dim');
+        }
+      });
+
+      tooltip.replaceChildren();
+      const strong = document.createElement('strong');
+      strong.textContent = target.label;
+      const line1 = document.createElement('div');
+      line1.textContent = `Số lượt: ${nf.format(target.count)}`;
+      const line2 = document.createElement('div');
+      line2.textContent = `Tỷ trọng: ${pctText}`;
+      tooltip.append(strong, line1, line2);
+      tooltip.hidden = false;
+      tooltip.style.left = '50%';
+      tooltip.style.top = '8px';
+    }
+
+    let offset = 0;
+    const positiveItems = items.filter(it => it.count > 0);
+    const gap = positiveItems.length > 1 ? 2.4 : 0;
+
+    positiveItems.forEach(it => {
+      const segLen = (it.count / total) * circ;
+      const drawLen = Math.max(2, segLen - gap);
+      const circle = svgEl('circle', {
+        class: 'donut-seg',
+        cx,
+        cy,
+        r: radius,
+        fill: 'none',
+        stroke: it.color,
+        'stroke-width': baseStroke,
+        'stroke-dasharray': `${drawLen.toFixed(2)} ${(circ - drawLen).toFixed(2)}`,
+        'stroke-dashoffset': `${(-offset).toFixed(2)}`,
+        transform: `rotate(-90 ${cx} ${cy})`,
+        tabindex: '0',
+        role: 'img',
+        'aria-label': `${it.label}: ${nf.format(it.count)} lượt (${formatPercent(it.count, total)})`
+      });
+
+      const title = svgEl('title');
+      title.textContent = `${it.label}: ${nf.format(it.count)} (${formatPercent(it.count, total)})`;
+      circle.append(title);
+
+      circle.addEventListener('pointerenter', () => setActive(it.key));
+      circle.addEventListener('pointerleave', () => setActive(null));
+      circle.addEventListener('focus', () => setActive(it.key));
+      circle.addEventListener('blur', () => setActive(null));
+
+      segEls.set(it.key, circle);
+      svg.append(circle);
+      offset += segLen;
+    });
+
+    items.forEach(it => {
+      const li = document.createElement('li');
+      li.className = 'donut-legend-item';
+      li.tabIndex = 0;
+
+      const swatch = document.createElement('span');
+      swatch.className = 'donut-swatch';
+      swatch.style.background = it.color;
+
+      const name = document.createElement('span');
+      name.className = 'donut-name';
+      name.textContent = it.label;
+
+      const stat = document.createElement('span');
+      stat.className = 'donut-stat num';
+      stat.textContent = `${nf.format(it.count)} · ${formatPercent(it.count, total)}`;
+
+      li.append(swatch, name, stat);
+
+      if (it.count > 0) {
+        li.addEventListener('pointerenter', () => setActive(it.key));
+        li.addEventListener('pointerleave', () => setActive(null));
+        li.addEventListener('focus', () => setActive(it.key));
+        li.addEventListener('blur', () => setActive(null));
+      } else {
+        li.style.opacity = '0.52';
+        li.style.cursor = 'default';
+      }
+
+      legEls.set(it.key, li);
+      legend.append(li);
+    });
+
+    svg.append(centerVal, centerLbl, centerPct);
+    stage.append(svg, tooltip);
+    layout.append(stage, legend);
+    container.append(layout);
+  }
+
+  /* ---------- 2. Conversion Funnel Chart ---------- */
+  function renderFunnelChart(data) {
+    const container = $('funnelContainer');
+    container.replaceChildren();
+
+    const steps = [
+      { key: 'view', label: 'Lượt xem', value: toNonNegInt(data.totalViews), c1: '#c99a3e', c2: '#f2c46b' },
+      { key: 'open', label: 'Mở phong bì', value: toNonNegInt(data.totalOpens), c1: '#b5842e', c2: '#e9bd66' },
+      { key: 'interactions', label: 'Tương tác', value: toNonNegInt(data.totalInteractions), c1: '#1d8a64', c2: '#34d399' },
+      { key: 'wish', label: 'Gửi lời chúc', value: toNonNegInt(data.totalWishes), c1: '#a3122a', c2: '#d6334c' }
+    ];
+
+    const baseViews = steps[0].value;
+    const maxVal = steps.reduce((m, s) => Math.max(m, s.value), 0);
+    const overallRate = formatPercent(steps[3].value, baseViews);
+
+    $('funnelRatePill').textContent = `Chuyển đổi: ${overallRate}`;
+
+    if (maxVal === 0) {
+      container.append(
+        createEmptyState(
+          'Chưa có dữ liệu phễu',
+          'Khi người nhận bắt đầu xem thiệp, mở phong bì, tương tác và gửi lời chúc, tỷ lệ chuyển đổi qua từng bước sẽ hiển thị tại đây.'
+        )
+      );
+      return;
+    }
+
+    const wrap = document.createElement('div');
+    wrap.className = 'funnel-wrap';
+
+    const ul = document.createElement('ul');
+    ul.className = 'funnel-list';
+
+    const viewW = 400;
+    const barH = 28;
+    const barScaleDenom = baseViews > 0 ? Math.max(baseViews, maxVal) : maxVal;
+
+    steps.forEach((step, idx) => {
+      const li = document.createElement('li');
+      li.className = 'funnel-step';
+
+      const meta = document.createElement('div');
+      meta.className = 'funnel-meta';
+
+      const lbl = document.createElement('span');
+      lbl.className = 'funnel-label';
+      lbl.textContent = `${idx + 1}. ${step.label}`;
+
+      const nums = document.createElement('span');
+      nums.className = 'funnel-nums num';
+      nums.textContent = nf.format(step.value);
+      const ofViews = document.createElement('span');
+      ofViews.className = 'funnel-of-views';
+      ofViews.textContent = idx === 0
+        ? '(100% gốc)'
+        : `(${formatPercent(step.value, baseViews)} lượt xem)`;
+      nums.append(' ', ofViews);
+
+      meta.append(lbl, nums);
+
+      const svg = svgEl('svg', {
+        class: 'funnel-bar-svg',
+        viewBox: `0 0 ${viewW} ${barH}`,
+        preserveAspectRatio: 'none',
+        role: 'img',
+        'aria-label': `${step.label}: ${nf.format(step.value)} (${idx === 0 ? '100%' : formatPercent(step.value, baseViews)} so với lượt xem)`
+      });
+
+      const gradId = `funnelGrad_${idx}`;
+      const defs = svgEl('defs');
+      const lg = svgEl('linearGradient', { id: gradId, x1: '0%', y1: '0%', x2: '100%', y2: '0%' });
+      lg.append(
+        svgEl('stop', { offset: '0%', 'stop-color': step.c1 }),
+        svgEl('stop', { offset: '100%', 'stop-color': step.c2 })
+      );
+      defs.append(lg);
+      svg.append(defs);
+
+      // Track
+      svg.append(
+        svgEl('rect', {
+          x: 0,
+          y: 0,
+          width: viewW,
+          height: barH,
+          rx: 8,
+          fill: 'rgba(4,16,12,0.82)',
+          stroke: 'rgba(242,196,107,0.18)',
+          'stroke-width': 1
+        })
+      );
+
+      // Centered stepped fill bar
+      const ratio = barScaleDenom > 0 ? Math.min(1, step.value / barScaleDenom) : 0;
+      const fillW = step.value > 0 ? Math.max(24, ratio * viewW) : 0;
+      if (fillW > 0) {
+        const fx = (viewW - fillW) / 2;
+        svg.append(
+          svgEl('rect', {
+            x: fx.toFixed(1),
+            y: 2,
+            width: fillW.toFixed(1),
+            height: barH - 4,
+            rx: 6,
+            fill: `url(#${gradId})`
+          })
+        );
+      }
+
+      li.append(meta, svg);
+      ul.append(li);
+
+      if (idx < steps.length - 1) {
+        const nextStep = steps[idx + 1];
+        const connector = document.createElement('li');
+        connector.className = 'funnel-connector';
+        connector.setAttribute('aria-hidden', 'true');
+
+        const pill = document.createElement('span');
+        pill.className = 'funnel-conv-pill num';
+        const stepPct = step.value > 0 ? formatPercent(nextStep.value, step.value) : '0%';
+        pill.textContent = `↓ ${stepPct}`;
+        connector.append(pill);
+        ul.append(connector);
+      }
+    });
+
+    wrap.append(ul);
+    container.append(wrap);
+  }
+
+  /* ---------- 3. 24h Hourly Activity Area/Line Chart ---------- */
+  function buildSmoothPath(points, yBase) {
+    if (!points.length) return '';
+    if (points.length === 1) return `M ${points[0].x.toFixed(2)} ${points[0].y.toFixed(2)}`;
+    let d = `M ${points[0].x.toFixed(2)} ${points[0].y.toFixed(2)}`;
+    for (let i = 0; i < points.length - 1; i++) {
+      const p0 = points[i - 1] || points[i];
+      const p1 = points[i];
+      const p2 = points[i + 1];
+      const p3 = points[i + 2] || p2;
+
+      const cp1x = p1.x + (p2.x - p0.x) / 6;
+      const cp1y = Math.min(yBase, Math.max(8, p1.y + (p2.y - p0.y) / 6));
+      const cp2x = p2.x - (p3.x - p1.x) / 6;
+      const cp2y = Math.min(yBase, Math.max(8, p2.y - (p3.y - p1.y) / 6));
+
+      d += ` C ${cp1x.toFixed(2)} ${cp1y.toFixed(2)}, ${cp2x.toFixed(2)} ${cp2y.toFixed(2)}, ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+    }
+    return d;
+  }
+
+  function renderHourlyChart(recentEvents, list) {
+    const container = $('hourlyContainer');
+    container.replaceChildren();
+
+    const buckets = new Array(24).fill(0);
+    const sources = [
+      ...(Array.isArray(recentEvents) ? recentEvents : []),
+      ...(Array.isArray(list) ? list : [])
+    ];
+
+    sources.forEach(item => {
+      if (!item || !item.time) return;
+      const dt = new Date(item.time);
+      if (Number.isNaN(dt.getTime())) return;
+      const h = dt.getHours();
+      if (h >= 0 && h < 24) buckets[h] += 1;
+    });
+
+    const total = buckets.reduce((s, v) => s + v, 0);
+    let maxVal = 0;
+    let peakHour = 0;
+    buckets.forEach((v, h) => {
+      if (v > maxVal) {
+        maxVal = v;
+        peakHour = h;
+      }
+    });
+
+    if (total === 0) {
+      $('hourlyPeakPill').textContent = 'Chưa có dữ liệu';
+      container.append(
+        createEmptyState(
+          'Chưa có mốc thời gian hoạt động',
+          'Khi có sự kiện mới hoặc lời chúc kèm thời gian, nhịp hoạt động 24 giờ (00h–23h) sẽ hiện tại đây.'
+        )
+      );
+      return;
+    }
+
+    const peakLabel = `${String(peakHour).padStart(2, '0')}h`;
+    $('hourlyPeakPill').textContent = `Cao điểm: ${peakLabel} (${nf.format(maxVal)})`;
+
+    const width = 620;
+    const height = 248;
+    const pad = { top: 20, right: 16, bottom: 34, left: 36 };
+    const plotW = width - pad.left - pad.right;
+    const plotH = height - pad.top - pad.bottom;
+    const yBase = pad.top + plotH;
+    const yMax = Math.max(4, Math.ceil(maxVal * 1.18 / 4) * 4);
+    const ticks = 4;
+
+    const svg = svgEl('svg', {
+      class: 'hourly-svg',
+      viewBox: `0 0 ${width} ${height}`,
+      role: 'img',
+      'aria-label': `Biểu đồ nhịp hoạt động theo giờ từ 00h đến 23h, cao điểm lúc ${peakLabel} với ${nf.format(maxVal)} lượt`
+    });
+
+    const defs = svgEl('defs');
+    const areaGrad = svgEl('linearGradient', { id: 'hourlyAreaGrad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' });
+    areaGrad.append(
+      svgEl('stop', { offset: '0%', 'stop-color': '#f2c46b', 'stop-opacity': '0.38' }),
+      svgEl('stop', { offset: '100%', 'stop-color': '#f2c46b', 'stop-opacity': '0.02' })
+    );
+    defs.append(areaGrad);
+    svg.append(defs);
+
+    // Y gridlines
+    for (let i = 0; i <= ticks; i++) {
+      const val = Math.round((yMax / ticks) * i);
+      const y = yBase - (val / yMax) * plotH;
+      svg.append(
+        svgEl('line', {
+          x1: pad.left,
+          x2: width - pad.right,
+          y1: y,
+          y2: y,
+          stroke: 'rgba(242,196,107,0.16)',
+          'stroke-width': i === 0 ? 1.2 : 1,
+          'stroke-dasharray': i === 0 ? 'none' : '4 4'
+        })
+      );
+      const lbl = svgEl('text', {
+        x: pad.left - 8,
+        y: y + 4,
+        'text-anchor': 'end',
+        fill: '#c4d8cf',
+        'font-size': 11,
+        'font-family': 'Be Vietnam Pro, system-ui, sans-serif'
+      });
+      lbl.textContent = nf.format(val);
+      svg.append(lbl);
+    }
+
+    const stepX = plotW / 23;
+    const points = buckets.map((val, h) => ({
+      hour: h,
+      val,
+      x: pad.left + h * stepX,
+      y: yBase - (val / yMax) * plotH
+    }));
+
+    const linePath = buildSmoothPath(points, yBase);
+    const areaPath = `${linePath} L ${points[points.length - 1].x.toFixed(2)} ${yBase.toFixed(2)} L ${points[0].x.toFixed(2)} ${yBase.toFixed(2)} Z`;
+
+    svg.append(svgEl('path', { d: areaPath, fill: 'url(#hourlyAreaGrad)' }));
+    svg.append(
+      svgEl('path', {
+        d: linePath,
+        fill: 'none',
+        stroke: '#f2c46b',
+        'stroke-width': 2.2,
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round'
+      })
+    );
+
+    const crosshair = svgEl('line', {
+      x1: 0,
+      x2: 0,
+      y1: pad.top,
+      y2: yBase,
+      stroke: 'rgba(242,196,107,0.45)',
+      'stroke-width': 1,
+      'stroke-dasharray': '3 3',
+      visibility: 'hidden'
+    });
+    svg.append(crosshair);
+
+    const tooltip = document.createElement('div');
+    tooltip.className = 'chart-tooltip num';
+    tooltip.hidden = true;
+
+    const labelHours = new Set([0, 3, 6, 9, 12, 15, 18, 21, 23]);
+
+    points.forEach(pt => {
+      const hStr = String(pt.hour).padStart(2, '0');
+
+      if (labelHours.has(pt.hour)) {
+        const xl = svgEl('text', {
+          x: pt.x,
+          y: height - 10,
+          'text-anchor': 'middle',
+          fill: '#c4d8cf',
+          'font-size': 11,
+          'font-family': 'Be Vietnam Pro, system-ui, sans-serif'
+        });
+        xl.textContent = `${hStr}h`;
+        svg.append(xl);
+      }
+
+      const dot = svgEl('circle', {
+        cx: pt.x,
+        cy: pt.y,
+        r: pt.val > 0 ? 3.4 : 2,
+        fill: pt.val > 0 ? '#f2c46b' : 'rgba(196,216,207,0.35)',
+        stroke: '#0b2a21',
+        'stroke-width': 1.2
+      });
+      svg.append(dot);
+
+      const hit = svgEl('rect', {
+        x: pt.x - stepX / 2,
+        y: pad.top,
+        width: stepX,
+        height: plotH,
+        fill: 'transparent',
+        style: 'cursor:pointer'
+      });
+      const title = svgEl('title');
+      title.textContent = `${hStr}:00 – ${hStr}:59 — ${nf.format(pt.val)} lượt`;
+      hit.append(title);
+
+      hit.addEventListener('pointerenter', () => {
+        dot.setAttribute('r', 5.5);
+        dot.setAttribute('fill', '#34d399');
+        crosshair.setAttribute('x1', pt.x);
+        crosshair.setAttribute('x2', pt.x);
+        crosshair.setAttribute('visibility', 'visible');
+
+        tooltip.replaceChildren();
+        const strong = document.createElement('strong');
+        strong.textContent = `${hStr}:00 – ${hStr}:59`;
+        const line1 = document.createElement('div');
+        line1.textContent = `Hoạt động: ${nf.format(pt.val)} lượt`;
+        const line2 = document.createElement('div');
+        line2.textContent = `Tỷ trọng: ${formatPercent(pt.val, total)}`;
+        tooltip.append(strong, line1, line2);
+        tooltip.hidden = false;
+
+        const rect = container.getBoundingClientRect();
+        const svgRect = svg.getBoundingClientRect();
+        const scale = svgRect.width / width;
+        const xPx = pt.x * scale + (svgRect.left - rect.left) + container.scrollLeft;
+        const yPx = Math.max(72, pt.y * scale - 10);
+        const cw = container.clientWidth || width;
+        tooltip.style.left = `${Math.max(82, Math.min(cw - 82, xPx))}px`;
+        tooltip.style.top = `${yPx}px`;
+      });
+      hit.addEventListener('pointerleave', () => {
+        dot.setAttribute('r', pt.val > 0 ? 3.4 : 2);
+        dot.setAttribute('fill', pt.val > 0 ? '#f2c46b' : 'rgba(196,216,207,0.35)');
+        crosshair.setAttribute('visibility', 'hidden');
+        tooltip.hidden = true;
+      });
+
+      svg.append(hit);
+    });
+
+    container.append(svg, tooltip);
+  }
+
+  /* ---------- 4. Top Recipients Horizontal Bar Chart ---------- */
+  function renderTopRecipients(topRecipients) {
+    const container = $('recipientContainer');
+    container.replaceChildren();
+
+    const list = Array.isArray(topRecipients)
+      ? topRecipients.filter(r => r && r.name && toNonNegInt(r.count) > 0)
+      : [];
+    const total = list.reduce((s, r) => s + toNonNegInt(r.count), 0);
+    const max = list.reduce((m, r) => Math.max(m, toNonNegInt(r.count)), 0);
+
+    $('recipientTotalPill').textContent = `${nf.format(list.length)} người nhận`;
+
+    if (!list.length) {
+      container.append(
+        createEmptyState(
+          'Chưa có dữ liệu người nhận',
+          'Mở thiệp kèm tên người nhận (ví dụ ?to=Lan) để bảng xếp hạng Top người nhận bắt đầu thống kê.'
+        )
+      );
+      return;
+    }
+
+    const ul = document.createElement('ul');
+    ul.className = 'recip-list';
+
+    const barW = 360;
+    const barH = 12;
+
+    list.slice(0, 8).forEach((r, idx) => {
+      const count = toNonNegInt(r.count);
+      const li = document.createElement('li');
+      li.className = 'recip-row';
+
+      const rank = document.createElement('span');
+      rank.className = 'recip-rank num';
+      rank.textContent = String(idx + 1);
+
+      const body = document.createElement('div');
+      body.className = 'recip-body';
+
+      const meta = document.createElement('div');
+      meta.className = 'recip-meta';
+
+      const name = document.createElement('span');
+      name.className = 'recip-name';
+      name.textContent = r.name;
+
+      const stat = document.createElement('span');
+      stat.className = 'recip-stat num';
+      stat.textContent = nf.format(count);
+      const pct = document.createElement('span');
+      pct.className = 'recip-pct';
+      pct.textContent = `(${formatPercent(count, total)})`;
+      stat.append(' ', pct);
+
+      meta.append(name, stat);
+
+      const svg = svgEl('svg', {
+        class: 'recip-bar-svg',
+        viewBox: `0 0 ${barW} ${barH}`,
+        preserveAspectRatio: 'none',
+        role: 'img',
+        'aria-label': `${r.name}: ${nf.format(count)} lượt (${formatPercent(count, total)})`
+      });
+
+      const gradId = `recipGrad_${idx}`;
+      const defs = svgEl('defs');
+      const lg = svgEl('linearGradient', { id: gradId, x1: '0%', y1: '0%', x2: '100%', y2: '0%' });
+      lg.append(
+        svgEl('stop', { offset: '0%', 'stop-color': idx === 0 ? '#c99a3e' : '#9c7429' }),
+        svgEl('stop', { offset: '100%', 'stop-color': idx === 0 ? '#f6d388' : '#f2c46b' })
+      );
+      defs.append(lg);
+      svg.append(defs);
+
+      svg.append(
+        svgEl('rect', {
+          x: 0,
+          y: 0,
+          width: barW,
+          height: barH,
+          rx: 6,
+          fill: 'rgba(4,16,12,0.82)',
+          stroke: 'rgba(242,196,107,0.18)',
+          'stroke-width': 1
+        })
+      );
+
+      const fillW = max > 0 ? Math.max(8, (count / max) * barW) : 0;
+      if (fillW > 0) {
+        svg.append(
+          svgEl('rect', {
+            x: 0,
+            y: 1,
+            width: fillW.toFixed(1),
+            height: barH - 2,
+            rx: 5,
+            fill: `url(#${gradId})`
+          })
+        );
+      }
+
+      body.append(meta, svg);
+      li.append(rank, body);
+      ul.append(li);
+    });
+
+    container.append(ul);
+  }
+
   function renderInteractions(counts) {
     const container = $('interContainer');
     container.replaceChildren();
@@ -1825,6 +2815,10 @@ tbody tr:hover{background:rgba(242,196,107,0.06)}
     setSourceBadge(data.mode);
     renderKPIs(data);
     renderTrendChart(data.daily);
+    renderDonutChart(data.counts);
+    renderFunnelChart(data);
+    renderHourlyChart(data.recentEvents, data.list);
+    renderTopRecipients(data.topRecipients);
     renderInteractions(data.counts);
     renderStickers(data.stickers);
     renderWishes(data.list);
