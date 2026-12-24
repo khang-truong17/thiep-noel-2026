@@ -791,8 +791,8 @@ function showPostcard(k) {
 // Đường bay đi qua đúng vị trí các địa danh trên bản đồ do Codex vẽ (toạ độ theo viewBox; assets/map-points.json).
 // Mỗi mảng: Bắc Cực, [điểm lượn giữa đường], Hà Nội, Huế, Đà Nẵng, TP.HCM, nhà. Điểm có via:true không phải điểm dừng.
 const MAP_PTS = {
-  wide: [[149, 95], [400, 52, 1], [650, 123], [691, 248], [739, 298], [675, 412], [595, 486]],
-  tall: [[110, 74], [168, 175, 1], [180, 273], [200, 364], [234, 409], [197, 503], [164, 547]],
+  wide: [[160, 95], [400, 70, 1], [644, 140], [696, 261], [747, 325], [696, 426], [644, 504]],
+  tall: [[100, 78], [135, 170, 1], [164, 258], [196, 350], [233, 409], [192, 484], [148, 533]],
 };
 // Catmull-Rom qua các điểm -> chuỗi cubic Bézier cho thuộc tính d
 function smoothPath(P) {
@@ -1078,7 +1078,7 @@ gcv.addEventListener('pointerdown', e => { if (gState === 'play') { e.preventDef
 gameEl.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && gState === 'play') { e.preventDefault(); gDrop(); } });
 // ---------- gửi lại lời chúc + sổ lưu bút (cách làm của thiệp "Thư mời") ----------
 // Dán URL ứng dụng web Apps Script (xem apps-script/Code.gs) vào đây. Để trống thì lời chúc được lưu cục bộ trên trình duyệt.
-const SHEET_URL = '';
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzBuVWDA60wz8IGQX4XJk0OvfeysvTIlNWNB9GVjavb_mauQLh5tz1y_E_bqT80mKzfIQ/exec';
 const WALL_KEY = 'christmas_wall_2026';
 const WALL_LIMIT = 50;
 const STICKERS = {
