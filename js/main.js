@@ -81,7 +81,15 @@ function dayKey(d) {
   const p = n => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
-function track(ev, detail = '') {
+function deviceInfo() {
+  const ua = navigator.userAgent || '';
+  const isMob = /Mobi|Android|iPhone|iPod/i.test(ua) || (innerWidth < 768 && /Mobile|Touch/i.test(ua));
+  const isTab = !isMob && /iPad|Tablet/i.test(ua);
+  const dev = isMob ? 'Điện thoại' : isTab ? 'Tablet' : 'Máy tính';
+  const app = /FBAN|FBAV/i.test(ua) ? 'Facebook' : /Zalo/i.test(ua) ? 'Zalo' : /Instagram/i.test(ua) ? 'Instagram' : /Safari/i.test(ua) && !/Chrome|CriOS/i.test(ua) ? 'Safari' : /Chrome|CriOS/i.test(ua) ? 'Chrome' : '';
+  return app ? `${dev} · ${app}` : dev;
+}
+function logStat(ev, detail = '') {
   const now = new Date(), dk = dayKey(now), rec = to || 'Bé Ngoan';
   try {
     const raw = JSON.parse(localStorage.getItem(STATS_KEY) || '{}');
@@ -106,7 +114,7 @@ function track(ev, detail = '') {
   }
 }
 let lastTrackedSong = -1;
-au.addEventListener('playing', () => { fails = 0; music.classList.add('playing', 'out'); vin.classList.add('spinning'); $('#toggle').setAttribute('aria-label', 'Tạm dừng'); if (lastTrackedSong !== si) { lastTrackedSong = si; track('play', SONGS[si]?.name || ''); } });
+au.addEventListener('playing', () => { fails = 0; music.classList.add('playing', 'out'); vin.classList.add('spinning'); $('#toggle').setAttribute('aria-label', 'Tạm dừng'); if (lastTrackedSong !== si) { lastTrackedSong = si; logStat('play', SONGS[si]?.name || ''); } });
 au.addEventListener('pause', () => { music.classList.remove('playing'); vin.classList.remove('spinning'); $('#toggle').setAttribute('aria-label', 'Phát nhạc'); });
 au.addEventListener('timeupdate', () => { $('#bar').style.width = (au.currentTime / (au.duration || 30) * 100) + '%'; });
 // Bài lỗi thì bỏ qua, tối đa một vòng, rồi báo cho người xem.
@@ -161,7 +169,7 @@ const body = document.body, intro = $('#intro'), page = $('#page');
 let opened = false, built = false;
 function openLetter() {
   if (opened) return; opened = true;
-  track('open', to || 'Bé Ngoan');
+  logStat('open', to || 'Bé Ngoan');
   play(); // gọi ngay trong cú chạm để trình duyệt cho phát nhạc
   try { rideAC = new (window.AudioContext || window.webkitAudioContext)(); loadRideAudio(); } catch {} // tạo trong cú chạm thì mới được phát tiếng xe
   body.classList.add('open');
@@ -648,7 +656,7 @@ new ResizeObserver(() => { gsize(); if (reduce) gdraw(0); }).observe(gc); // #pa
 
 const dreamsUsed = new Set(); let lastDream = -1;
 function shake() {
-  track('globe', ['Cây thông', 'Bông tuyết', 'Ngôi sao', 'Trái tim', 'Chuông Noel'][(shapeIdx + 1) % SHAPES.length] || '');
+  logStat('globe', ['Cây thông', 'Bông tuyết', 'Ngôi sao', 'Trái tim', 'Chuông Noel'][(shapeIdx + 1) % SHAPES.length] || '');
   if (!gw) gsize();
   shapeIdx = (shapeIdx + 1) % SHAPES.length;
   const next = SHAPES[shapeIdx];
@@ -910,7 +918,7 @@ const fogPt = e => { const r = fog.getBoundingClientRect(); return [e.clientX - 
 fog.addEventListener('pointerdown', e => { wiping = true; lastPt = null; fog.setPointerCapture(e.pointerId); wipeAt(...fogPt(e)); });
 fog.addEventListener('pointermove', e => { if (wiping || e.pointerType === 'mouse') wipeAt(...fogPt(e)); });
 ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => fog.addEventListener(t, () => { wiping = false; lastPt = null; }));
-$('#wipe').addEventListener('click', () => { fg.clearRect(0, 0, fw, fh); track('wipe', 'Lau sạch cả ô kính'); });
+$('#wipe').addEventListener('click', () => { fg.clearRect(0, 0, fw, fh); logStat('wipe', 'Lau sạch cả ô kính'); });
 // sương đọng lại rất chậm, để lau xong vẫn kịp đọc
 // chỉ bật đồng hồ khi ô cửa trong màn hình, khỏi đánh thức máy 3 lần/giây vô ích
 let fogT = 0; new IntersectionObserver(es => { clearInterval(fogT); fogT = es[0].isIntersecting && setInterval(() => { if (fw && !document.hidden) fogFill(.014); }, 300); }).observe(fog);
@@ -936,7 +944,7 @@ function hang(btn, x, y) {
   $('#untree').hidden = false;
 }
 function lightUp() {
-  track('tree', 'Thắp sáng cây thông');
+  logStat('tree', 'Thắp sáng cây thông');
   treebox.classList.add('lit');
   $('#treemsg').textContent = `Cây đã sáng rồi! Chúc ${to || 'Bé Ngoan'} một Giáng sinh lấp lánh như thế này.`;
   if (!lights.childElementCount) for (let i = 0; i < 26; i++) {
@@ -1003,7 +1011,7 @@ function addHouse(x) {
   houses.push({ img, m: img.mask, x, w, h, y: GH - h }); return x + w + GW * (.04 + Math.random() * .12);
 }
 function gStart() {
-  track('game', 'Chơi thả quà');
+  logStat('game', 'Chơi thả quà');
   gState = 'play'; gScore = 0; gLeft = 30; gT = 0; drops = []; pops = []; houses = []; gSpeed = GW * .085; sleighS.x = GW / 2; sleighS.vx = 0;
   let x = GW * .2; while (x < GW * 1.6) x = addHouse(x);
   $('#gScore').textContent = 0; $('#gOver').hidden = true; $('#gDrop').disabled = false; gameEl.focus({ preventScroll: true });
@@ -1167,7 +1175,7 @@ wf.addEventListener('submit', async e => {
       if (!out.ok) throw new Error(out.error || 'Gửi chưa được');
       wfMsg.textContent = `Cảm ơn ${name}! ${sender} nhận được lời chúc rồi.`; loadWall();
     }
-    track('wish', name);
+    logStat('wish', name);
     wfBtn.textContent = 'Đã gửi ✓'; f.message.value = ''; clearSticker();
     setTimeout(() => { wfBtn.disabled = false; wfBtn.textContent = 'Gửi thêm lời chúc'; }, 2500);
   } catch (err) {
@@ -1176,5 +1184,5 @@ wf.addEventListener('submit', async e => {
   }
 });
 loadWall();
-track('view', to || 'Bé Ngoan');
+logStat('view', deviceInfo());
 }
