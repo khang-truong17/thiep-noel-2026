@@ -366,7 +366,8 @@ footer.foot{text-align:center;color:#cfe0d8;font-size:14px;padding:28px 16px cal
 .lights i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px 3px #ffcf5a,0 0 22px 6px #f2c46b66;animation:twinkle 1.6s ease-in-out infinite alternate}
 @keyframes twinkle{from{opacity:.35}to{opacity:1}}
 @media(max-width:760px){
-  .treeband{grid-template-columns:1fr}
+  .treeband{grid-template-columns:1fr;padding-bottom:56px} /* bớt khoảng trống giữa chậu cây và phần trò chơi */
+  .dropband{padding-top:36px}
   .treetext,.treebox{justify-self:center}
   .treebox{width:min(320px,86%)}
 }

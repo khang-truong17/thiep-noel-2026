@@ -50,7 +50,7 @@ $('#wishes').innerHTML = [
 // ---------- nhạc: mỗi lần mở bốc 1 bài, đoạn 30 giây phát lặp lại ----------
 const SONGS = window.SONGS;
 let si = Math.floor(Math.random() * SONGS.length), fails = 0;
-const au = new Audio(); au.preload = 'none'; // tải khi người xem chạm phong bì, khỏi tốn ~1 MB lúc chưa mở au.loop = true;
+const au = new Audio(); au.preload = 'none'; au.loop = true; // preload none: tải khi người xem chạm phong bì, khỏi tốn ~1 MB lúc chưa mở
 const music = $('#music'), vin = $('.vinyl');
 $('#tracks').innerHTML = SONGS.map((s, i) => `<li><button type="button" data-i="${i}"><span class="n">${i + 1}</span><span>${s.name}</span><span class="a">${s.by}</span></button></li>`).join('');
 function load(i) {
@@ -208,6 +208,8 @@ function finishOpen() {
   $('#title').focus({ preventScroll: true });
 }
 $('#env').addEventListener('click', openLetter);
+// vừa chạm/rê vào phong bì là bắt đầu tải nhạc, để lúc thư mở nhạc đã sẵn (preload='none' cho lượt tải đầu nhẹ)
+['pointerenter', 'pointerdown', 'focus'].forEach(ev => $('#env').addEventListener(ev, () => { if (au.preload === 'none') au.preload = 'auto'; }, { once: true }));
 
 // ---------- âm thanh cho màn ông già Noel: tiếng xe tổng hợp bằng Web Audio, giọng ông đọc bằng giọng đọc của máy ----------
 let rideAC = null, rideBufs = {};
@@ -1186,6 +1188,20 @@ async function loadWall() {
     $('#wallList').replaceChildren(...list.map(wishCard)); $('#wall').hidden = !list.length;
   } catch {} // sổ lưu bút chỉ là phần thêm; form vẫn chạy khi không tải được
 }
+// mã gửi do máy chủ cấp (dùng một lần, hợp lệ sau 3 giây): xin sẵn khi người xem bắt đầu điền form
+let wishTk = null; // { p: Promise<string>, at: thời điểm nhận }
+function fetchTk() {
+  const at = Date.now();
+  const p = fetch(`${SHEET_URL}?mode=token`).then(r => r.json()).then(o => o.tk || '').catch(() => '');
+  wishTk = { p, at }; return wishTk;
+}
+wf.addEventListener('focusin', () => { if (SHEET_URL && !wishTk) fetchTk(); });
+async function takeTk() {
+  const t = wishTk || fetchTk(); wishTk = null;
+  const tk = await t.p, wait = 3300 - (Date.now() - t.at);
+  if (wait > 0) await new Promise(r => setTimeout(r, wait)); // máy chủ từ chối mã mới nhận dưới 3 giây
+  return tk;
+}
 wf.addEventListener('submit', async e => {
   e.preventDefault();
   const f = wf.elements, name = clean(f.name.value) || 'Một người bạn', message = f.message.value.trim().slice(0, 600);
@@ -1200,9 +1216,10 @@ wf.addEventListener('submit', async e => {
       wfMsg.textContent = 'Đã treo lời chúc lên sổ lưu bút cho những người đến sau!';
     } else {
       // body là chuỗi (text/plain) để khỏi bị CORS preflight, Apps Script không trả lời được preflight
-      const res = await fetch(SHEET_URL, { method: 'POST', body: JSON.stringify({ name, message, sticker: pickedSticker, cid: cid() }) });
+      const tk = await takeTk();
+      const res = await fetch(SHEET_URL, { method: 'POST', body: JSON.stringify({ name, message, sticker: pickedSticker, cid: cid(), tk }) });
       const out = await res.json().catch(() => ({ error: 'Sổ lưu bút đang bận, bạn thử lại sau ít phút nhé' }));
-      if (!out.ok) throw new Error(out.error || 'Gửi chưa được');
+      if (!out.ok) { wishTk = { p: Promise.resolve(tk), at: 0 }; throw new Error(out.error || 'Gửi chưa được'); } // lời bị lọc: mã chưa dùng, sửa rồi gửi lại bằng chính mã đó
       wfMsg.textContent = `Cảm ơn ${name}! ${sender} nhận được lời chúc rồi.`; loadWall();
     }
     logStat('wish', name);
