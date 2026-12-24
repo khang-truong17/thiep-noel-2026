@@ -1093,10 +1093,9 @@ const STICKERS = {
   'holly': 'holly.webp',
   'wax-seal': 'wax-seal.webp',
 };
-const wf = $('#wf'), wfMsg = $('#wfMsg'), wfBtn = $('#wfBtn'), wfPrev = $('#wfPrev'), stkGrid = $('#stkGrid'), sender = from || 'HungryKhang';
+const wf = $('#wf'), wfMsg = $('#wfMsg'), wfBtn = $('#wfBtn'), stkGrid = $('#stkGrid'), sender = from || 'HungryKhang';
 let pickedSticker = '';
 if (to) wf.elements.name.value = to;
-if (!SHEET_URL) wf.querySelector('.file').hidden = true; // chưa có sổ lưu bút thì không gửi được ảnh
 function clearSticker() {
   pickedSticker = '';
   stkGrid?.querySelectorAll('.stk').forEach(b => b.setAttribute('aria-pressed', 'false'));
@@ -1113,20 +1112,6 @@ stkGrid?.addEventListener('click', e => {
     btn.setAttribute('aria-pressed', 'true');
   }
 });
-wf.addEventListener('change', e => {
-  if (e.target.name !== 'photo') return;
-  const f = e.target.files[0];
-  if (wfPrev.src) URL.revokeObjectURL(wfPrev.src);
-  wfPrev.hidden = !f; if (f) wfPrev.src = URL.createObjectURL(f);
-  $('#wfFile').textContent = f ? f.name : '+ Gửi kèm một tấm ảnh (không bắt buộc)';
-});
-// ảnh điện thoại 3–10 MB: thu về JPEG ~200 KB trước khi gửi
-async function shrink(file, max = 1280) {
-  const bmp = await createImageBitmap(file), k = Math.min(1, max / Math.max(bmp.width, bmp.height));
-  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
-  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
-  return c.toDataURL('image/jpeg', .82);
-}
 function readLocalWall() {
   try {
     const raw = JSON.parse(localStorage.getItem(WALL_KEY) || '[]');
@@ -1149,10 +1134,6 @@ function wishCard(w) {
   const h = document.createElement('h4'); h.textContent = w.name; // dữ liệu người khác gửi: chỉ qua textContent
   const p = document.createElement('p'); p.textContent = w.message;
   card.append(h, p);
-  if (/^[\w-]{10,}$/.test(w.photo || '')) { // id file Drive; thứ khác bỏ qua
-    const img = document.createElement('img'); img.referrerPolicy = 'no-referrer'; img.loading = 'lazy';
-    img.src = `https://drive.google.com/thumbnail?id=${w.photo}&sz=w800`; img.alt = `Ảnh ${w.name} gửi kèm`; card.append(img);
-  }
   return card;
 }
 async function loadWall() {
@@ -1180,10 +1161,8 @@ wf.addEventListener('submit', async e => {
       $('#wallList').prepend(wishCard(entry)); $('#wall').hidden = false;
       wfMsg.textContent = 'Đã treo lời chúc lên sổ lưu bút cho những người đến sau!';
     } else {
-      let photo = '';
-      if (f.photo.files[0]) { try { photo = await shrink(f.photo.files[0]); } catch { throw new Error('Ảnh này không mở được, bạn chọn ảnh khác nhé'); } }
       // body là chuỗi (text/plain) để khỏi bị CORS preflight, Apps Script không trả lời được preflight
-      const res = await fetch(SHEET_URL, { method: 'POST', body: JSON.stringify({ name, message, photo, sticker: pickedSticker }) });
+      const res = await fetch(SHEET_URL, { method: 'POST', body: JSON.stringify({ name, message, sticker: pickedSticker }) });
       const out = await res.json().catch(() => ({ error: 'Sổ lưu bút đang bận, bạn thử lại sau ít phút nhé' }));
       if (!out.ok) throw new Error(out.error || 'Gửi chưa được');
       wfMsg.textContent = `Cảm ơn ${name}! ${sender} nhận được lời chúc rồi.`; loadWall();
