@@ -67,7 +67,46 @@ let wantPlay = false;
 function play() { wantPlay = true; music.classList.add('out'); const p = au.play(); p && p.catch(() => { music.classList.remove('playing'); vin.classList.remove('spinning'); }); }
 const goSong = i => { load(i); play(); };
 const pickSong = i => { fails = 0; goSong(i); };
-au.addEventListener('playing', () => { fails = 0; music.classList.add('playing', 'out'); vin.classList.add('spinning'); $('#toggle').setAttribute('aria-label', 'Tạm dừng'); });
+// ---------- thống kê lượt xem & tương tác (cục bộ + Google Sheet nếu có) ----------
+const STATS_KEY = 'christmas_stats_2026';
+const SHEET_URL_KEY = 'christmas_sheet_url';
+const getSheetUrl = () => {
+  try {
+    const saved = localStorage.getItem(SHEET_URL_KEY) || '';
+    if (/^https:\/\/script\.google\.com\//.test(saved)) return saved;
+  } catch {}
+  return typeof SHEET_URL !== 'undefined' ? SHEET_URL : '';
+};
+function dayKey(d) {
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+function track(ev, detail = '') {
+  const now = new Date(), dk = dayKey(now), rec = to || 'Bé Ngoan';
+  try {
+    const raw = JSON.parse(localStorage.getItem(STATS_KEY) || '{}');
+    const st = {
+      counts: raw.counts && typeof raw.counts === 'object' ? raw.counts : { view: 0, open: 0, play: 0, globe: 0, wipe: 0, tree: 0, game: 0 },
+      daily: raw.daily && typeof raw.daily === 'object' ? raw.daily : {},
+      recipients: raw.recipients && typeof raw.recipients === 'object' ? raw.recipients : {},
+      events: Array.isArray(raw.events) ? raw.events : []
+    };
+    if (ev !== 'wish') st.counts[ev] = (Number(st.counts[ev]) || 0) + 1;
+    if (!st.daily[dk]) st.daily[dk] = { views: 0, interactions: 0, wishes: 0 };
+    if (ev === 'view') { st.daily[dk].views++; st.recipients[rec] = (Number(st.recipients[rec]) || 0) + 1; }
+    else if (ev === 'wish') st.daily[dk].wishes++;
+    else st.daily[dk].interactions++;
+    st.events.unshift({ time: now.toISOString(), event: ev, detail: String(detail || '').slice(0, 80), to: rec });
+    st.events = st.events.slice(0, 200);
+    localStorage.setItem(STATS_KEY, JSON.stringify(st));
+  } catch {}
+  const url = getSheetUrl();
+  if (url && ev !== 'wish') {
+    fetch(url, { method: 'POST', body: JSON.stringify({ type: 'event', event: ev, detail: String(detail || '').slice(0, 80), to: rec }) }).catch(() => {});
+  }
+}
+let lastTrackedSong = -1;
+au.addEventListener('playing', () => { fails = 0; music.classList.add('playing', 'out'); vin.classList.add('spinning'); $('#toggle').setAttribute('aria-label', 'Tạm dừng'); if (lastTrackedSong !== si) { lastTrackedSong = si; track('play', SONGS[si]?.name || ''); } });
 au.addEventListener('pause', () => { music.classList.remove('playing'); vin.classList.remove('spinning'); $('#toggle').setAttribute('aria-label', 'Phát nhạc'); });
 au.addEventListener('timeupdate', () => { $('#bar').style.width = (au.currentTime / (au.duration || 30) * 100) + '%'; });
 // Bài lỗi thì bỏ qua, tối đa một vòng, rồi báo cho người xem.
@@ -77,6 +116,20 @@ $('#nextSong').addEventListener('click', () => pickSong(si + 1));
 $('#prevSong').addEventListener('click', () => pickSong(si - 1));
 $('#tracks').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pickSong(+b.dataset.i); });
 load(si);
+
+// ---------- tạm dừng mọi hiệu ứng lặp vô hạn khi phần đó nằm ngoài màn hình ----------
+// CSS: .band/#hero không có .onscreen thì animation dừng. GSAP: các tween lặp đăng ký qua loopTween.
+const loopTweens = new Map();
+function loopTween(sel, tw) {
+  const el = $(sel); if (!el) return tw;
+  if (!loopTweens.has(el)) loopTweens.set(el, []);
+  loopTweens.get(el).push(tw); tw.paused(!el.classList.contains('onscreen')); return tw;
+}
+const onscreenIO = new IntersectionObserver(es => es.forEach(e => {
+  e.target.classList.toggle('onscreen', e.isIntersecting);
+  (loopTweens.get(e.target) || []).forEach(t => t.paused(!e.isIntersecting));
+}), { rootMargin: '120px 0px' });
+document.querySelectorAll('#hero, #page section.band').forEach(s => onscreenIO.observe(s));
 
 // ---------- tuyết, đổi hướng theo con trỏ ----------
 const cv = $('#snow'), cx = cv.getContext('2d');
@@ -98,7 +151,7 @@ function frame() {
 if (!reduce) {
   size(); addEventListener('resize', size);
   addEventListener('pointermove', e => { windTo = (e.clientX / W - .5) * 3; });
-  const n = innerWidth < 600 ? 60 : 130;
+  const n = innerWidth < 600 ? 45 : 130;
   for (let i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: .8 + Math.random() * 2.4, s: .3 + Math.random() * 1, w: Math.random() * 6, a: .35 + Math.random() * .55 });
   frame();
 }
@@ -108,6 +161,7 @@ const body = document.body, intro = $('#intro'), page = $('#page');
 let opened = false, built = false;
 function openLetter() {
   if (opened) return; opened = true;
+  track('open', to || 'Bé Ngoan');
   play(); // gọi ngay trong cú chạm để trình duyệt cho phát nhạc
   try { rideAC = new (window.AudioContext || window.webkitAudioContext)(); loadRideAudio(); } catch {} // tạo trong cú chạm thì mới được phát tiếng xe
   body.classList.add('open');
@@ -237,7 +291,7 @@ function santaRide() {
       const s = gsap.getProperty(mover, 'scale') || 1, mx = gsap.getProperty(mover, 'x'), my = gsap.getProperty(mover, 'y');
       const bw = sayW, bh = sayH, hx = mx + rw * s * (dir > 0 ? .62 : .38); // ngay trên đầu ông
       const x = gsap.utils.clamp(8, W - bw - 8, hx - bw / 2);
-      say.style.setProperty('--tail', gsap.utils.clamp(18, bw - 18, hx - x) + 'px');
+      const tail = Math.round(gsap.utils.clamp(18, bw - 18, hx - x)) + 'px'; if (tail !== say.dataset.tail) say.style.setProperty('--tail', say.dataset.tail = tail); // chỉ ghi khi đổi, tránh tính lại style mỗi khung hình
       gsap.set(say, { x, y: Math.max(8, my - bh - 6), transformOrigin: `${hx - x}px 100%` });
     };
     // ông lên tiếng: có file "ho ho ho, Merry Christmas" thì bóng thoại chạy theo từng đoạn tiếng; không có thì đọc câu tiếng Việt
@@ -339,7 +393,7 @@ function build() {
   split = window.SplitText ? new SplitText('#title', { type: 'words' }) : null; // heroIn chạy khi trang thật sự hiện (finishOpen)
   // đồ trang trí: lơ lửng tại chỗ + trôi lệch tầng khi cuộn
   gsap.utils.toArray('.orn').forEach((o, i) => {
-    gsap.to(o, { rotate: i % 2 ? 6 : -6, scale: 1.04, duration: 2.6 + i * .4, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 2 }); // chờ heroIn xong để không giành scale/rotate
+    loopTween('#hero', gsap.to(o, { rotate: i % 2 ? 6 : -6, duration: 2.6 + i * .4, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 2 })); // chỉ xoay: đổi scale bắt máy vẽ lại cả bóng đổ mỗi khung hình // chờ heroIn xong để không giành scale/rotate
     if (window.ScrollTrigger) {
       gsap.to(o, { y: +o.dataset.speed, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
     }
@@ -349,7 +403,7 @@ function build() {
   }
   // biểu tượng đổi hình: bông tuyết → cây thông → ngôi sao → trái tim → bông tuyết
   if (window.MorphSVGPlugin) {
-    const mt = gsap.timeline({ repeat: -1 });
+    const mt = loopTween('#hero', gsap.timeline({ repeat: -1 }));
     ['#shTree', '#shStar', '#shHeart', '#shFlake'].forEach(s => mt.to('#morph', { morphSVG: s, duration: .9, ease: 'power2.inOut' }, '+=1.1'));
   }
   // các khối hiện dần khi cuộn tới
@@ -594,6 +648,7 @@ new ResizeObserver(() => { gsize(); if (reduce) gdraw(0); }).observe(gc); // #pa
 
 const dreamsUsed = new Set(); let lastDream = -1;
 function shake() {
+  track('globe', ['Cây thông', 'Bông tuyết', 'Ngôi sao', 'Trái tim', 'Chuông Noel'][(shapeIdx + 1) % SHAPES.length] || '');
   if (!gw) gsize();
   shapeIdx = (shapeIdx + 1) % SHAPES.length;
   const next = SHAPES[shapeIdx];
@@ -803,7 +858,7 @@ function buildFlight() {
   tl.fromTo(froute, { drawSVG: '0%' }, { drawSVG: '100%', duration: 1 }, 0)
     .to(sleigh, { duration: 1, motionPath: { path: froute, align: froute, alignOrigin: [.5, .5], autoRotate: false },
       onUpdate() { const x = gsap.getProperty(sleigh, 'x'); if (Math.abs(x - lastX) > .5) gsap.set(sleigh, { scaleX: x < lastX ? -1 : 1 }); lastX = x; } }, 0); // quay đầu theo hướng bay
-  gsap.fromTo(sleigh.querySelector('.wl'), { rotate: -12 }, { rotate: -22, duration: .7, yoyo: true, repeat: -1, ease: 'sine.inOut' }); // bốc đầu nhún nhẹ; xoay lớp trong vì motionPath đang giữ x/y
+  loopTween('#flight', gsap.fromTo(sleigh.querySelector('.wl'), { rotate: -12 }, { rotate: -22, duration: .7, yoyo: true, repeat: -1, ease: 'sine.inOut' })); // bốc đầu nhún nhẹ; xoay lớp trong vì motionPath đang giữ x/y
 }
 
 // ---------- 3b. ô cửa sổ phủ sương: lau để đọc lời nhắn ----------
@@ -855,10 +910,10 @@ const fogPt = e => { const r = fog.getBoundingClientRect(); return [e.clientX - 
 fog.addEventListener('pointerdown', e => { wiping = true; lastPt = null; fog.setPointerCapture(e.pointerId); wipeAt(...fogPt(e)); });
 fog.addEventListener('pointermove', e => { if (wiping || e.pointerType === 'mouse') wipeAt(...fogPt(e)); });
 ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => fog.addEventListener(t, () => { wiping = false; lastPt = null; }));
-$('#wipe').addEventListener('click', () => { fg.clearRect(0, 0, fw, fh); });
+$('#wipe').addEventListener('click', () => { fg.clearRect(0, 0, fw, fh); track('wipe', 'Lau sạch cả ô kính'); });
 // sương đọng lại rất chậm, để lau xong vẫn kịp đọc
-let fogOn = false; new IntersectionObserver(es => { fogOn = es[0].isIntersecting; }).observe(fog);
-setInterval(() => { if (fw && fogOn && !document.hidden) fogFill(.014); }, 300);
+// chỉ bật đồng hồ khi ô cửa trong màn hình, khỏi đánh thức máy 3 lần/giây vô ích
+let fogT = 0; new IntersectionObserver(es => { clearInterval(fogT); fogT = es[0].isIntersecting && setInterval(() => { if (fw && !document.hidden) fogFill(.014); }, 300); }).observe(fog);
 new ResizeObserver(fogSize).observe(fog);
 
 // ---------- 3c. trang trí cây thông ----------
@@ -881,6 +936,7 @@ function hang(btn, x, y) {
   $('#untree').hidden = false;
 }
 function lightUp() {
+  track('tree', 'Thắp sáng cây thông');
   treebox.classList.add('lit');
   $('#treemsg').textContent = `Cây đã sáng rồi! Chúc ${to || 'Bé Ngoan'} một Giáng sinh lấp lánh như thế này.`;
   if (!lights.childElementCount) for (let i = 0; i < 26; i++) {
@@ -947,6 +1003,7 @@ function addHouse(x) {
   houses.push({ img, m: img.mask, x, w, h, y: GH - h }); return x + w + GW * (.04 + Math.random() * .12);
 }
 function gStart() {
+  track('game', 'Chơi thả quà');
   gState = 'play'; gScore = 0; gLeft = 30; gT = 0; drops = []; pops = []; houses = []; gSpeed = GW * .085; sleighS.x = GW / 2; sleighS.vx = 0;
   let x = GW * .2; while (x < GW * 1.6) x = addHouse(x);
   $('#gScore').textContent = 0; $('#gOver').hidden = true; $('#gDrop').disabled = false; gameEl.focus({ preventScroll: true });
@@ -1118,7 +1175,7 @@ wf.addEventListener('submit', async e => {
   wfBtn.disabled = true; wfBtn.textContent = 'Đang gửi…'; wfMsg.textContent = '';
   try {
     if (!SHEET_URL) { // chưa cài sổ lưu bút: lưu cục bộ & treo ngay lên sổ lưu bút
-      const entry = { name, message, sticker: pickedSticker };
+      const entry = { name, message, sticker: pickedSticker, time: new Date().toISOString() };
       saveLocalWish(entry);
       $('#wallList').prepend(wishCard(entry)); $('#wall').hidden = false;
       wfMsg.textContent = 'Đã treo lời chúc lên sổ lưu bút cho những người đến sau!';
@@ -1131,6 +1188,7 @@ wf.addEventListener('submit', async e => {
       if (!out.ok) throw new Error(out.error || 'Gửi chưa được');
       wfMsg.textContent = `Cảm ơn ${name}! ${sender} nhận được lời chúc rồi.`; loadWall();
     }
+    track('wish', name);
     wfBtn.textContent = 'Đã gửi ✓'; f.message.value = ''; clearSticker();
     setTimeout(() => { wfBtn.disabled = false; wfBtn.textContent = 'Gửi thêm lời chúc'; }, 2500);
   } catch (err) {
@@ -1139,4 +1197,5 @@ wf.addEventListener('submit', async e => {
   }
 });
 loadWall();
+track('view', to || 'Bé Ngoan');
 }
