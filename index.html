@@ -8,7 +8,15 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bạn có một lá thư Giáng sinh">
 <meta property="og:description" content="Chạm vào phong bì để mở thư, nghe nhạc Noel, lắc quả cầu tuyết và mở quà.">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:url" content="https://khang-truong17.github.io/thiep-noel-2026/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://khang-truong17.github.io/thiep-noel-2026/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phong bì thư Giáng sinh đỏ giữa làng tuyết">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#0b2a21">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,11 +106,11 @@
 <main id="page" inert>
   <!-- 1. Đầu trang -->
   <header class="hero" id="hero">
-    <img decoding="async" class="orn o1" src="img/orn-bells.webp" alt="" data-speed="-160" onerror="this.remove()">
-    <img decoding="async" class="orn o2" src="img/orn-wreath.webp" alt="" data-speed="-260" onerror="this.remove()">
-    <img decoding="async" class="orn o3" src="img/orn-star.webp" alt="" data-speed="-90" onerror="this.remove()">
-    <img decoding="async" class="orn o4" src="img/orn-bauble.webp" alt="" data-speed="-320" onerror="this.remove()">
-    <img decoding="async" class="orn o5" src="img/orn-stocking.webp" alt="" data-speed="-200" onerror="this.remove()">
+    <img decoding="async" class="orn o1" loading="lazy" src="img/orn-bells.webp" alt="" data-speed="-160" onerror="this.remove()">
+    <img decoding="async" class="orn o2" loading="lazy" src="img/orn-wreath.webp" alt="" data-speed="-260" onerror="this.remove()">
+    <img decoding="async" class="orn o3" loading="lazy" src="img/orn-star.webp" alt="" data-speed="-90" onerror="this.remove()">
+    <img decoding="async" class="orn o4" loading="lazy" src="img/orn-bauble.webp" alt="" data-speed="-320" onerror="this.remove()">
+    <img decoding="async" class="orn o5" loading="lazy" src="img/orn-stocking.webp" alt="" data-speed="-200" onerror="this.remove()">
     <div class="herotext">
       <p class="eyebrow">Gửi <b data-to></b> thân mến</p>
       <h1 id="title" tabindex="-1">Giáng sinh <em>an lành</em></h1>
@@ -281,7 +289,7 @@
       <div class="flightmap">
         <figure class="postcard" id="postcard" aria-hidden="true"><img decoding="async" loading="lazy" id="pcImg" alt=""><figcaption id="pcCap"></figcaption></figure>
         <svg id="fmap" viewBox="0 0 1000 560" aria-hidden="true">
-          <image id="fmapImg" x="0" y="0" width="1000" height="560" preserveAspectRatio="none" href="img/map-wide.webp"/>
+          <image id="fmapImg" x="0" y="0" width="1000" height="560" preserveAspectRatio="none"/>
           <path id="froute-bg" class="route-bg" d=""/>
           <path id="froute" class="route" d=""/>
           <g id="fstops"></g>
@@ -439,13 +447,13 @@
   <section class="band dropband" id="drop" aria-labelledby="dp">
     <p class="small rv">Trò chơi nhỏ</p>
     <h2 id="dp" class="rv">Thả quà vào ống khói</h2>
-    <p class="rv lead">Xe tuần lộc bay qua các mái nhà. <span class="only-mouse">Bấm vào khung chơi (hoặc nhấn phím cách)</span><span class="only-touch">Chạm vào khung chơi</span> để thả quà, lọt đúng ống khói mới được tính. Bạn có 30 giây!</p>
+    <p class="rv lead">Xe máy của ông lướt qua các mái nhà. <span class="only-mouse">Bấm vào khung chơi (hoặc nhấn phím cách)</span><span class="only-touch">Chạm vào khung chơi</span> để thả quà, lọt đúng ống khói mới được tính. Bạn có 30 giây!</p>
     <div class="game" id="game" tabindex="0" aria-label="Khung trò chơi thả quà. Nhấn phím cách hoặc Enter để thả quà.">
       <canvas id="gameCv" aria-hidden="true"></canvas>
       <div class="hud"><span>Quà <b id="gScore" aria-live="polite">0</b></span><span>Còn <b id="gTime">30</b> giây</span><span>Kỷ lục <b id="gBest">0</b></span></div>
       <div class="gover" id="gOver">
         <p class="gtitle" id="gTitle">Sẵn sàng giúp ông già Noel chưa?</p>
-        <p class="gmsg" id="gMsg">Canh xe bay ngang ống khói rồi thả quà nhé.</p>
+        <p class="gmsg" id="gMsg">Canh xe máy của ông chạy ngang ống khói rồi thả quà nhé.</p>
         <button class="btn gold" id="gStart" type="button">Bắt đầu</button>
       </div>
     </div>

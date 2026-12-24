@@ -115,7 +115,7 @@ function logStat(ev, detail = '') {
     localStorage.setItem(STATS_KEY, JSON.stringify(st));
   } catch {}
   const url = getSheetUrl();
-  if (url && ev !== 'wish') {
+  if (url && ev !== 'wish' && !/^(localhost|127\.)/.test(location.hostname)) { // chạy thử trên máy: không ghi vào số liệu thật
     fetch(url, { method: 'POST', keepalive: true, body: JSON.stringify({ type: 'event', event: ev, detail: String(detail || '').slice(0, 80), to: rec, cid: cid() }) }).catch(() => {});
   }
 }
@@ -843,9 +843,21 @@ function drawStops(d) {
     s.innerHTML = '<circle r="7"/><text></text>';
     s.querySelector('circle').setAttribute('cx', p.x); s.querySelector('circle').setAttribute('cy', p.y);
     const tx = s.querySelector('text'); tx.textContent = i ? `${name} · ${STOPS[i][2]}` : name; // tên người nhận: chỉ qua textContent
-    tx.setAttribute('x', p.x + (tall && i ? (p.x > 200 ? -14 : 14) : 0)); tx.setAttribute('y', i ? (tall ? p.y + 5 : p.y - 16) : p.y + (tall ? 24 : 30)); // Bắc Cực: nhãn dưới điểm, xe đứng phía trên
+    tx.setAttribute('x', p.x + (tall && i ? (p.x > 200 ? -14 : 14) : 0)); tx.setAttribute('y', i ? (tall ? p.y + 5 : p.y - 16) : p.y + (tall ? 50 : 52)); // Bắc Cực: nhãn dưới điểm, xe (neo 65% chiều cao) đứng phía trên
     tx.setAttribute('text-anchor', tall && i ? (p.x > 200 ? 'end' : 'start') : 'middle');
     g.append(s);
+  });
+}
+// nhãn tràn mép (vd "TP. Hồ Chí Minh · 23:26" trên khổ dọc) thì lật trái hoặc đặt dưới điểm; đo khi trang đã có bố cục và phông đã tải
+function fitStopLabels() {
+  const vw = fmap.viewBox.baseVal.width;
+  document.querySelectorAll('#fstops .stop').forEach((s, i) => {
+    const tx = s.querySelector('text'), bb = tx.getBBox();
+    if (!i || bb.x + bb.width <= vw - 4 && bb.x >= 4) return;
+    const cx = +s.querySelector('circle').getAttribute('cx'), cy = +s.querySelector('circle').getAttribute('cy');
+    // lật sang trái nếu vừa; không vừa cả hai bên thì đặt giữa, ngay dưới điểm
+    if (cx - 14 - bb.width >= 4) { tx.setAttribute('text-anchor', 'end'); tx.setAttribute('x', cx - 14); }
+    else { tx.setAttribute('text-anchor', 'middle'); tx.setAttribute('x', Math.min(Math.max(cx, bb.width / 2 + 4), vw - bb.width / 2 - 4)); tx.setAttribute('y', cy + 22); }
   });
 }
 let flightKey = '';
@@ -860,6 +872,7 @@ function setFlight(prog) {
 drawStops(flightPath());
 function buildFlight() {
   const mi = $('#fmapImg'); if (mi.dataset.src) mi.setAttribute('href', mi.dataset.src);
+  document.fonts.ready.then(fitStopLabels);
   if (!anim || !window.MotionPathPlugin || !window.ScrollTrigger) {
     // giảm chuyển động: vẽ sẵn cả đường, xe đã đến nơi
     const L = froute.getTotalLength(), p = froute.getPointAtLength(L), r = fmap.getBoundingClientRect(), vb = fmap.viewBox.baseVal;
@@ -872,7 +885,7 @@ function buildFlight() {
     trigger: '#fmap', start: 'bottom bottom-=12', end: '+=160%', pin: '#flight', // ghim khi bản đồ đã hiện trọn trong màn hình
      scrub: .6, onUpdate: st => setFlight(st.progress), invalidateOnRefresh: true } });
   tl.fromTo(froute, { drawSVG: '0%' }, { drawSVG: '100%', duration: 1 }, 0)
-    .to(sleigh, { duration: 1, motionPath: { path: froute, align: froute, alignOrigin: [.5, .9], autoRotate: false },
+    .to(sleigh, { duration: 1, motionPath: { path: froute, align: froute, alignOrigin: [.5, .65], autoRotate: false },
       onUpdate() { const x = gsap.getProperty(sleigh, 'x'); if (Math.abs(x - lastX) > .5) gsap.set(sleigh, { scaleX: x < lastX ? -1 : 1 }); lastX = x; } }, 0); // quay đầu theo hướng bay
   loopTween('#flight', gsap.fromTo(sleigh.querySelector('.wl'), { rotate: -12 }, { rotate: -22, duration: .7, yoyo: true, repeat: -1, ease: 'sine.inOut' })); // bốc đầu nhún nhẹ; xoay lớp trong vì motionPath đang giữ x/y
 }

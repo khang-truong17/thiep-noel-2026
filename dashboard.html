@@ -1043,7 +1043,7 @@ tbody tr:hover{background:rgba(242,196,107,0.06)}
   <section class="card sheet-panel" id="sheetPanel" aria-label="Kết nối Google Sheet" hidden>
     <div class="sheet-head">
       <h2>Kết nối Google Sheet</h2>
-      <p class="sheet-note">Dán URL ứng dụng web Apps Script triển khai từ <code>apps-script/Code.gs</code>.</p>
+      <p class="sheet-note">URL đã điền sẵn; chỉ cần nhập mã truy cập (chỉ lưu trên trình duyệt này).</p>
     </div>
     <form class="sheet-form" id="sheetForm" novalidate>
       <div class="field">
@@ -1059,7 +1059,12 @@ tbody tr:hover{background:rgba(242,196,107,0.06)}
           aria-describedby="sheetMsg"
         >
       </div>
-      <button type="submit" class="btn btn-gold" id="btnSaveSheet">Lưu URL</button>
+      <div class="field">
+        <label for="statsKeyInput">Mã truy cập thống kê</label>
+        <input class="input" id="statsKeyInput" name="statsKey" type="password" autocomplete="off" spellcheck="false"
+          placeholder="Mã bí mật trong apps-script/secret.gs" aria-describedby="sheetMsg">
+      </div>
+      <button type="submit" class="btn btn-gold" id="btnSaveSheet">Lưu</button>
       <button type="button" class="btn" id="btnClearSheet">Xóa URL</button>
     </form>
     <p class="field-msg" id="sheetMsg" aria-live="polite"></p>
@@ -1271,6 +1276,8 @@ tbody tr:hover{background:rgba(242,196,107,0.06)}
   'use strict';
 
   const KEY_SHEET_URL = 'christmas_sheet_url';
+  const KEY_STATS_KEY = 'christmas_stats_key';
+  const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzBuVWDA60wz8IGQX4XJk0OvfeysvTIlNWNB9GVjavb_mauQLh5tz1y_E_bqT80mKzfIQ/exec';
   const KEY_STATS = 'christmas_stats_2026';
   const KEY_WALL = 'christmas_wall_2026';
 
@@ -2833,9 +2840,11 @@ tbody tr:hover{background:rgba(242,196,107,0.06)}
     const refreshBtn = $('btnRefresh');
     refreshBtn.disabled = true;
 
-    const rawUrl = safeGetStorage(KEY_SHEET_URL) || '';
+    const rawUrl = safeGetStorage(KEY_SHEET_URL) || DEFAULT_SHEET_URL;
     const sheetUrl = parseValidSheetUrl(rawUrl);
+    const statsKey = safeGetStorage(KEY_STATS_KEY) || '';
     $('sheetUrlInput').value = sheetUrl || rawUrl;
+    $('statsKeyInput').value = statsKey;
 
     if (!sheetUrl) {
       setBanner('', '');
@@ -2845,7 +2854,14 @@ tbody tr:hover{background:rgba(242,196,107,0.06)}
       return;
     }
 
-    const endpoint = sheetUrl.includes('?') ? `${sheetUrl}&mode=stats` : `${sheetUrl}?mode=stats`;
+    if (!statsKey) {
+      setBanner('Nhập mã truy cập trong phần "Kết nối Google Sheet" để xem số liệu thật. Đang hiển thị dữ liệu cục bộ trên trình duyệt này.', 'is-warn');
+      renderAll(readLocalData());
+      isLoading = false;
+      refreshBtn.disabled = false;
+      return;
+    }
+    const endpoint = `${sheetUrl}${sheetUrl.includes('?') ? '&' : '?'}mode=stats&key=${encodeURIComponent(statsKey)}`;
     try {
       const controller = typeof AbortController === 'function' ? new AbortController() : null;
       const timer = controller ? setTimeout(() => controller.abort(), 12000) : null;
@@ -2854,6 +2870,7 @@ tbody tr:hover{background:rgba(242,196,107,0.06)}
 
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
+      if (json && json.error === 'Cần mã truy cập') throw new Error('Mã truy cập không đúng');
       if (!json || json.ok !== true) {
         throw new Error((json && json.error) ? String(json.error) : 'Phản hồi JSON không hợp lệ');
       }
@@ -2945,6 +2962,8 @@ tbody tr:hover{background:rgba(242,196,107,0.06)}
     }
     try {
       localStorage.setItem(KEY_SHEET_URL, valid);
+      const k = $('statsKeyInput').value.trim();
+      if (k) localStorage.setItem(KEY_STATS_KEY, k); else localStorage.removeItem(KEY_STATS_KEY);
     } catch {
       setSheetMsg('Không thể lưu vào trình duyệt (localStorage bị chặn).', 'is-error');
       return;
@@ -2960,8 +2979,10 @@ tbody tr:hover{background:rgba(242,196,107,0.06)}
   $('btnClearSheet').addEventListener('click', () => {
     try {
       localStorage.removeItem(KEY_SHEET_URL);
+      localStorage.removeItem(KEY_STATS_KEY);
     } catch {}
     $('sheetUrlInput').value = '';
+    $('statsKeyInput').value = '';
     setSheetMsg('Đã xóa URL Google Sheet. Bảng thống kê quay về dữ liệu cục bộ.', 'is-ok');
     loadDashboard();
   });

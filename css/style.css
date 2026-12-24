@@ -82,7 +82,7 @@ body.locked:not(.prebuilt) #page{display:none}
 body.locked.prebuilt #page{visibility:hidden} /* dựng sẵn bố cục + hiệu ứng trong lúc nắp phong bì mở, nhưng chưa cho thấy */
 .band{position:relative;padding:clamp(64px,10vw,120px) max(16px,5vw)}
 .band>*{position:relative;z-index:1}
-.band h2{font-family:"Great Vibes",cursive;font-size:clamp(42px,7vw,68px);line-height:1.05;text-align:center}
+.band h2{font-family:"Great Vibes",cursive;font-size:clamp(42px,7vw,68px);line-height:1.05;text-align:center;text-wrap:balance}
 .small{font-size:14px;letter-spacing:.02em;margin:0 0 6px;text-align:center}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .row.center{justify-content:center}
