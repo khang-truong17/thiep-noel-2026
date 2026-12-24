@@ -50,7 +50,7 @@ $('#wishes').innerHTML = [
 // ---------- nhạc: mỗi lần mở bốc 1 bài, đoạn 30 giây phát lặp lại ----------
 const SONGS = window.SONGS;
 let si = Math.floor(Math.random() * SONGS.length), fails = 0;
-const au = new Audio(); au.preload = 'auto'; au.loop = true;
+const au = new Audio(); au.preload = 'none'; // tải khi người xem chạm phong bì, khỏi tốn ~1 MB lúc chưa mở au.loop = true;
 const music = $('#music'), vin = $('.vinyl');
 $('#tracks').innerHTML = SONGS.map((s, i) => `<li><button type="button" data-i="${i}"><span class="n">${i + 1}</span><span>${s.name}</span><span class="a">${s.by}</span></button></li>`).join('');
 function load(i) {
@@ -89,6 +89,12 @@ function deviceInfo() {
   const app = /FBAN|FBAV/i.test(ua) ? 'Facebook' : /Zalo/i.test(ua) ? 'Zalo' : /Instagram/i.test(ua) ? 'Instagram' : /Safari/i.test(ua) && !/Chrome|CriOS/i.test(ua) ? 'Safari' : /Chrome|CriOS/i.test(ua) ? 'Chrome' : '';
   return app ? `${dev} · ${app}` : dev;
 }
+// mã máy ngẫu nhiên: máy chủ dùng để giới hạn lời chúc/sự kiện theo từng máy (không định danh người dùng)
+let cidMem = '';
+function cid() {
+  try { let v = localStorage.getItem('christmas_cid'); if (!v) { v = crypto.randomUUID(); localStorage.setItem('christmas_cid', v); } return v; }
+  catch { return cidMem || (cidMem = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now())); }
+}
 function logStat(ev, detail = '') {
   const now = new Date(), dk = dayKey(now), rec = to || 'Bé Ngoan';
   try {
@@ -110,7 +116,7 @@ function logStat(ev, detail = '') {
   } catch {}
   const url = getSheetUrl();
   if (url && ev !== 'wish') {
-    fetch(url, { method: 'POST', body: JSON.stringify({ type: 'event', event: ev, detail: String(detail || '').slice(0, 80), to: rec }) }).catch(() => {});
+    fetch(url, { method: 'POST', keepalive: true, body: JSON.stringify({ type: 'event', event: ev, detail: String(detail || '').slice(0, 80), to: rec, cid: cid() }) }).catch(() => {});
   }
 }
 let lastTrackedSong = -1;
@@ -398,7 +404,8 @@ function heroIn() {
 function build() {
   buildFlight(); setupTree(); // có nhánh riêng cho giảm chuyển động
   if (!anim) return;
-  split = window.SplitText ? new SplitText('#title', { type: 'words' }) : null; // heroIn chạy khi trang thật sự hiện (finishOpen)
+  // tách chữ sau khi phông Great Vibes tải xong, kẻo đo sai bề rộng chữ; heroIn có nhánh dự phòng nếu chưa kịp
+  if (window.SplitText) document.fonts.ready.then(() => { split = new SplitText('#title', { type: 'words' }); });
   // đồ trang trí: lơ lửng tại chỗ + trôi lệch tầng khi cuộn
   gsap.utils.toArray('.orn').forEach((o, i) => {
     loopTween('#hero', gsap.to(o, { rotate: i % 2 ? 6 : -6, duration: 2.6 + i * .4, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 2 })); // chỉ xoay: đổi scale bắt máy vẽ lại cả bóng đổ mỗi khung hình // chờ heroIn xong để không giành scale/rotate
@@ -777,7 +784,7 @@ function tickBoard() {
   const set = (k1, v1, k2) => { $('#t1k').textContent = k1; $('#t1v').textContent = v1; $('#t2k').textContent = k2; };
   let msg;
   if (r.st === 'before') { set('Cất cánh từ', 'Bắc Cực', 'Cất cánh sau'); msg = `Ông đang chuẩn bị quà ở Bắc Cực. Đêm 24/12, ông sẽ ghé nhà ${who} lúc 00:00.`; }
-  else if (r.st === 'flying') { set('Điểm tiếp theo', r.next, 'Đến sau'); msg = `Ông đang bay qua ${r.at}. Đêm nay ông ghé nhà ${who} lúc 00:00.`; }
+  else if (r.st === 'flying') { set('Điểm tiếp theo', r.next, 'Đến sau'); msg = `Ông đang phóng xe qua ${r.at}. Đêm nay ông ghé nhà ${who} lúc 00:00.`; }
   else if (r.st === 'visited') { set('Đã ghé', `Nhà ${who}`, 'Về làng sau'); msg = `Ông đã ghé nhà ${who} lúc 00:00 và đang đi tiếp sang phía tây.`; }
   else { set('Ông đã về', 'Làng Bắc Cực', 'Giáng sinh sau'); msg = `Ông đã về làng nghỉ ngơi. Hẹn ${who} Giáng sinh năm sau!`; }
   $('#t2v').textContent = fmtLeft(r.left); $('#t3v').textContent = r.gifts.toLocaleString('vi-VN');
@@ -816,7 +823,7 @@ function flightPath() {
   const tall = innerWidth < 700, P = MAP_PTS[tall ? 'tall' : 'wide'];
   fmap.setAttribute('viewBox', tall ? '0 0 400 620' : '0 0 1000 560');
   const img = $('#fmapImg'); img.setAttribute('width', tall ? 400 : 1000); img.setAttribute('height', tall ? 620 : 560);
-  img.setAttribute('href', `img/map-${tall ? 'tall' : 'wide'}.webp`);
+  img.dataset.src = `img/map-${tall ? 'tall' : 'wide'}.webp`; // gán href ở buildFlight, sau khi mở thư
   mapStops = P.filter(p => !p[2]);
   return smoothPath(P);
 }
@@ -836,8 +843,8 @@ function drawStops(d) {
     s.innerHTML = '<circle r="7"/><text></text>';
     s.querySelector('circle').setAttribute('cx', p.x); s.querySelector('circle').setAttribute('cy', p.y);
     const tx = s.querySelector('text'); tx.textContent = i ? `${name} · ${STOPS[i][2]}` : name; // tên người nhận: chỉ qua textContent
-    tx.setAttribute('x', p.x + (tall ? (p.x > 200 ? -14 : 14) : 0)); tx.setAttribute('y', tall ? p.y + 5 : p.y - 16);
-    tx.setAttribute('text-anchor', tall ? (p.x > 200 ? 'end' : 'start') : 'middle');
+    tx.setAttribute('x', p.x + (tall && i ? (p.x > 200 ? -14 : 14) : 0)); tx.setAttribute('y', i ? (tall ? p.y + 5 : p.y - 16) : p.y + (tall ? 24 : 30)); // Bắc Cực: nhãn dưới điểm, xe đứng phía trên
+    tx.setAttribute('text-anchor', tall && i ? (p.x > 200 ? 'end' : 'start') : 'middle');
     g.append(s);
   });
 }
@@ -848,10 +855,11 @@ function setFlight(prog) {
   document.querySelectorAll('#fstops .stop').forEach((s, i) => s.classList.toggle('on', i <= k));
   showPostcard(k);
   fstatus.textContent = prog >= .999 ? `Đã đến nhà ${to || 'Bé Ngoan'}! Quà đã nằm dưới gốc cây rồi.`
-    : prog < .02 ? 'Cuộn xuống để ông nổ máy, bốc đầu rời Bắc Cực.' : `Ông đang bay qua ${STOPS[k][0]}…`;
+    : prog < .02 ? 'Cuộn xuống để ông nổ máy, bốc đầu rời Bắc Cực.' : `Ông đang phóng xe qua ${STOPS[k][0]}…`;
 }
 drawStops(flightPath());
 function buildFlight() {
+  const mi = $('#fmapImg'); if (mi.dataset.src) mi.setAttribute('href', mi.dataset.src);
   if (!anim || !window.MotionPathPlugin || !window.ScrollTrigger) {
     // giảm chuyển động: vẽ sẵn cả đường, xe đã đến nơi
     const L = froute.getTotalLength(), p = froute.getPointAtLength(L), r = fmap.getBoundingClientRect(), vb = fmap.viewBox.baseVal;
@@ -864,7 +872,7 @@ function buildFlight() {
     trigger: '#fmap', start: 'bottom bottom-=12', end: '+=160%', pin: '#flight', // ghim khi bản đồ đã hiện trọn trong màn hình
      scrub: .6, onUpdate: st => setFlight(st.progress), invalidateOnRefresh: true } });
   tl.fromTo(froute, { drawSVG: '0%' }, { drawSVG: '100%', duration: 1 }, 0)
-    .to(sleigh, { duration: 1, motionPath: { path: froute, align: froute, alignOrigin: [.5, .5], autoRotate: false },
+    .to(sleigh, { duration: 1, motionPath: { path: froute, align: froute, alignOrigin: [.5, .9], autoRotate: false },
       onUpdate() { const x = gsap.getProperty(sleigh, 'x'); if (Math.abs(x - lastX) > .5) gsap.set(sleigh, { scaleX: x < lastX ? -1 : 1 }); lastX = x; } }, 0); // quay đầu theo hướng bay
   loopTween('#flight', gsap.fromTo(sleigh.querySelector('.wl'), { rotate: -12 }, { rotate: -22, duration: .7, yoyo: true, repeat: -1, ease: 'sine.inOut' })); // bốc đầu nhún nhẹ; xoay lớp trong vì motionPath đang giữ x/y
 }
@@ -980,9 +988,12 @@ function setupTree() {
 
 // ---------- 3d. trò chơi thả quà vào ống khói ----------
 const gcv = $('#gameCv'), gctx = gcv.getContext('2d'), gameEl = $('#game');
-const loadImg = src => { const i = new Image(); i.src = src; return i; };
-const gImg = { sleigh: loadImg('img/sleigh.webp'), gifts: ['gift-red', 'gift-green', 'gift-cream'].map(n => loadImg(`img/${n}.webp`)),
-  houses: ['house-a', 'house-b'].map(n => loadImg(`img/${n}.webp`)) };
+const loadImg = src => { const i = new Image(); i.dataset.src = src; return i; }; // chỉ tải khi trò chơi đến gần màn hình
+const gImg = { moto: { body: loadImg('img/moto-rest.webp'), wb: loadImg('img/moto-wheel-back.webp'), wf: loadImg('img/moto-wheel-front.webp') },
+  gifts: ['gift-red', 'gift-green', 'gift-cream'].map(n => loadImg(`img/${n}.webp`)), houses: ['house-a', 'house-b'].map(n => loadImg(`img/${n}.webp`)) };
+new IntersectionObserver((es, io) => { if (!es[0].isIntersecting) return; io.disconnect();
+  [gImg.moto.body, gImg.moto.wb, gImg.moto.wf, ...gImg.gifts, ...gImg.houses].forEach(i => { i.src = i.dataset.src; });
+}, { rootMargin: '800px 0px' }).observe(gameEl);
 // đọc độ trong suốt của ảnh nhà: đỉnh mái theo từng cột + khoảng miệng ống khói (phần cao nhất của hình)
 const houseMask = img => {
   const w = 120, h = Math.round(w * img.naturalHeight / img.naturalWidth), c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -1038,7 +1049,7 @@ function gLoop(now) {
   const sp = gSpeed * (1 + gT / 40);
   // xe bay qua lại phía trên
   const nx = GW / 2 + Math.sin(gT * .8) * GW * .34; sleighS.vx = (nx - sleighS.x) / dt || 0; sleighS.x = nx;
-  sleighS.w = GW * (GW < 600 ? .34 : .22); sleighS.y = GH * .1;
+  sleighS.w = GW * (GW < 600 ? .26 : .16); sleighS.y = Math.max(GH * .1, sleighS.w * .866 * .45 + 4); // gốc toạ độ = bao quà; chừa chỗ cho đầu ông
   // nhà trôi sang trái
   for (const hs of houses) hs.x -= sp * dt;
   houses = houses.filter(hs => hs.x + hs.w > -20);
@@ -1073,9 +1084,15 @@ function gDraw() {
   for (const hs of houses) c.drawImage(hs.img, hs.x, hs.y, hs.w, hs.h);
   c.fillStyle = '#e9f1f4'; c.fillRect(0, GH - 6, GW, 6);
   for (const d of drops) { c.save(); c.globalAlpha = Math.max(0, d.a); c.translate(d.x, d.y); c.rotate(d.rot); c.drawImage(d.img, -d.s / 2, -d.s / 2, d.s, d.s); c.restore(); }
-  if (gState === 'play' && gImg.sleigh.complete) {
-    const w = sleighS.w, h = w * gImg.sleigh.naturalHeight / gImg.sleigh.naturalWidth;
-    c.save(); c.translate(sleighS.x, sleighS.y); if (sleighS.vx < 0) c.scale(-1, 1); c.drawImage(gImg.sleigh, -w * .3, -h / 2, w, h); c.restore();
+  const mo = gImg.moto;
+  if (gState === 'play' && mo.body.naturalWidth && mo.wb.naturalWidth && mo.wf.naturalWidth) {
+    // các lớp xe dùng chung khung 640×554: bao quà ở (27.1%, 43.3%), tâm bánh sau (30.1%, 84.1%), bánh trước (86.2%, 84.1%)
+    const w = sleighS.w, h = w * 554 / 640, wy = h * .841;
+    c.save(); c.translate(sleighS.x, sleighS.y); if (sleighS.vx < 0) c.scale(-1, 1);
+    c.translate(-w * .271, -h * .433);
+    c.translate(w * .301, wy); c.rotate(-.17); c.translate(-w * .301, -wy); // bốc đầu quanh bánh sau
+    for (const [im, cx] of [[mo.wb, .301], [mo.wf, .862]]) { c.save(); c.translate(w * cx, wy); c.rotate(gT * 9); c.translate(-w * cx, -wy); c.drawImage(im, 0, 0, w, h); c.restore(); }
+    c.drawImage(mo.body, 0, 0, w, h); c.restore();
   }
   c.textAlign = 'center'; c.font = `600 ${Math.round(GW * .035 + 10)}px "Be Vietnam Pro",sans-serif`;
   for (const p of pops) { c.globalAlpha = 1 - p.t / .9; c.fillStyle = '#f2c46b'; c.fillText('+1', p.x, p.y - p.t * 40); } c.globalAlpha = 1;
@@ -1170,7 +1187,7 @@ wf.addEventListener('submit', async e => {
       wfMsg.textContent = 'Đã treo lời chúc lên sổ lưu bút cho những người đến sau!';
     } else {
       // body là chuỗi (text/plain) để khỏi bị CORS preflight, Apps Script không trả lời được preflight
-      const res = await fetch(SHEET_URL, { method: 'POST', body: JSON.stringify({ name, message, sticker: pickedSticker }) });
+      const res = await fetch(SHEET_URL, { method: 'POST', body: JSON.stringify({ name, message, sticker: pickedSticker, cid: cid() }) });
       const out = await res.json().catch(() => ({ error: 'Sổ lưu bút đang bận, bạn thử lại sau ít phút nhé' }));
       if (!out.ok) throw new Error(out.error || 'Gửi chưa được');
       wfMsg.textContent = `Cảm ơn ${name}! ${sender} nhận được lời chúc rồi.`; loadWall();
